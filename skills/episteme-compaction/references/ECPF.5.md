@@ -1,26 +1,24 @@
 ---
 id: ECPF.5
 title: "Strict-Distinction Compliance in Generated Compact Episteme"
-status: source-faithful
+status: seed
 keywords: [strict-distinction, category-error, A.7, reflexive-split, mereology]
 dependencies:
   builds_on:
     - A.7
     - A.12
     - A.14
+    - ECPF.2
   coordinates_with: []
+  specializes:
+    - NSTD.4
 ---
 
 # ECPF.5 — Strict-Distinction Compliance in Generated Compact Episteme
 
 > **Trigger:** When generated compact-episteme output may contain category errors (Role=Function, MethodDescription=Method=Work, Episteme acting, Role in partOf) and must be verified against the mandatory A.7 distinctions.
 >
-> **Governing FPF patterns:**
->   → A.7 (Strict Distinction)
->   → A.12 (External Transformer and Reflexive Split)
->   → A.14 (Advanced Mereology — PhaseOf)
 > **Type:** DPF pattern body
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `StrictDistinctionCompliance@Context`, the act of verifying that generated episteme notation respects the mandatory A.7 distinctions and applying canonical reformulations where violations are found.
@@ -191,12 +189,6 @@ Strict distinctions are the most fragile part of episteme notation generation be
 
 ### ECPF.5:12 - Relations
 
-- **Specializes:** `NSTD.4` (Voice, Focalization, and Agency) — ECPF.5 adds FPF-specific strict distinction rules.
-- **Uses:** `A.7` (Strict Distinction) — for the mandatory A.7 distinctions.
-- **Uses:** `A.12` (External Transformer and Reflexive Split) — for external transformer and reflexive split patterns.
-- **Uses:** `A.14` (Advanced Mereology) — for PhaseOf temporal part/state.
-- **Uses:** `ECPF.2` (Typed Slot Rendering) — for typed slot discipline.
-- **Follows:** `ECPF.2` — slots must be typed before distinctions are checked.
-- **Precedes:** `ECPF.6` — distinction compliance is an evaluation dimension.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.5:End

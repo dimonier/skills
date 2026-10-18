@@ -60,6 +60,8 @@ consumer is handed reconstruction-only material.
 | Legitimate carrier vs PLAS conformance | The compacted form is an approved projection; PLAS governs it per its own profile, not by forcing `E.8` structure back in. |
 | Runtime allow-list vs frontmatter | A projection keeps only method + trigger + router; card frontmatter is not in it and is **not carried**. |
 | FPF grounding vs no frontmatter | A non-self-sufficient (FPF-grounded) card carries its FPF link as a `Grounding (FPF)` slot **inside** the `episteme` block; a self-sufficient card carries the boundary line instead. |
+| Framework root: grounded vs self-sufficient | For the root of the framework itself the two are indistinguishable — treat it as self-sufficient for the reference slots (routing inline, graph in the canonical `INDEX.md`). |
+| Full slot template vs silent source | A sanctioned slot is a permission, not an obligation: a silent source yields an absent slot, never a placeholder. |
 | Per-card status vs package integrity | The skill is one integral package; readiness is declared **only collectively** in `SKILL.md`, never per card. |
 | Readiness vs carrier form | Decouple them: the mode states fidelity to the source; the carrier form supplies the meeting threshold. |
 | Compact vs reconstruct | A skill is read to apply the method, not reconstructed into prose; `ECPF.7` is not required. |
@@ -73,7 +75,9 @@ consumer is handed reconstruction-only material.
    skill is a **compacted runtime projection** (a representation, not the canonical
    source) and name the canonical source — a repo DPF/LPF carrier, or a published
    external standard (see `PLAS.SkillLayout:4` item 9). The canonical source owns the
-   dependency graph and provenance.
+   dependency graph and provenance. **Location:** a compacted projection is authored
+   at `<project>/skills-compact/<skill-name>/`, alongside the full carrier at
+   `<project>/skills/<skill-name>/` (`PLAS.SkillLayout:4` item 12).
 2. **Order the moves.** Move 1 (delete/externalize) **precedes** Move 2 (render
    `episteme`); the mechanics are `ASB.Compaction` (referenced, not restated). The
    projection is **opt-in**: the owner must have explicitly accepted the trade-offs
@@ -83,8 +87,9 @@ consumer is handed reconstruction-only material.
    `name`+`description` YAML-safe, `Depends on`, bounded context, source-of-truth
    pointer, **collective** readiness declaration, complete routing table, single-surface
    note); each card's `Trigger`, its method body as a single `episteme` block, and —
-   for an FPF-grounded (non-self-sufficient) carrier only — the `Grounding (FPF)` slot
-   inside that block. **No per-card frontmatter.** `INDEX.md`, `assets/`, and
+   for an FPF-grounded (non-self-sufficient, non-root) carrier only — the
+   `Grounding (FPF)` slot inside that block (a framework-root carrier omits it, item 5).
+   **No per-card frontmatter.** `INDEX.md`, `assets/`, and
    `LICENSE`/`NOTICE` are kept only when used; `relations.md` and its generator are not
    shipped (item 5).
 
@@ -101,7 +106,8 @@ consumer is handed reconstruction-only material.
    `id`/`title`/`status`/`keywords`/`dependencies` frontmatter. Instead:
    - **identity** — the filename stem (`SYSE.1.md`) plus the body H1 (`## SYSE.1 - …`);
    - **local cross-pattern links** — the `Continues` / `Reopen` slots of the block
-     (already the navigation surface);
+     (already the navigation surface; omitted on a framework-root carrier — see the
+     framework-root bullet below);
    - **FPF grounding (non-self-sufficient only)** — a `Grounding (FPF)` slot inside the
      block listing the governing patterns, e.g.
 
@@ -113,10 +119,19 @@ consumer is handed reconstruction-only material.
 
      For a **self-sufficient** compacted carrier (no FPF dependency,
      `PLAS.SelfSufficient`) this slot is omitted; the self-sufficiency boundary
-     statement in `SKILL.md` replaces it. That statement is also the only place such a
-      carrier may cite wording discipline: FPF `F.18`/`F.19` appear in its declared
-      craft-rule line (`PLAS.SelfSufficient:4` item 6), never inside a block, and are
-      cited as FPF, not as the skill that carries it (`PLAS.GoverningCues:4` item 6).
+     statement in `SKILL.md` replaces it, and the carrier cites **no** FPF ID at all
+     — wording discipline is the author's craft rule, applied outside the carrier
+     (`PLAS.SelfSufficient:4` item 6).
+   - **framework-root carrier (reference slots omitted)** — a carrier that is itself
+     the root of its framework (it grounds itself in no external FPF; what it depends
+     on is the framework it *is*) is treated as **self-sufficient for the reference
+     slots**: `Grounding (FPF)`, `Continues`, and `Reopen` are all omitted. Routing
+     then lives **only** as inline claims in the body (`question is measurement
+     construction → C.16`, `route through A.6.P first`) — conditional, so the consumer
+     reads by situation instead of unconditionally loading more cards; the dependency
+     graph lives in the canonical `INDEX.md`. The boundary is root-only and
+     compacted-profile-only: non-root carriers grounded in an external FPF keep the
+     `Grounding` slot unchanged.
    This is not a "cue block repeated from frontmatter": in this carrier there **is no**
    frontmatter, so the slot is the projection's single home for the FPF link. The
    canonical source stays authoritative.
@@ -134,9 +149,18 @@ consumer is handed reconstruction-only material.
    (`UseThisWhen` / `Result` / `Solution` / `Stop` / `Checks` / `Antipatterns` /
    `Continues` / `Reopen`, plus the optional `Grounding (FPF)` slot) with a stated
    boundary and condition: it applies to method/procedural cards in a compacted carrier
-   only. The free-form section-naming rule (`ASB.Compaction` / `ECPF.2`) is therefore
-   **not** violated; the notation itself stays owned by `episteme-compaction` and is not
-   restated here.
+   only. A sanctioned slot is a permission, not an obligation: **omit a slot entirely
+   when the source gives it no content; never placeholder-fill** — `Stop: not stated
+   in source` and similar filler is forbidden. The template is a completeness
+   checklist for reading the **source**, not a completeness requirement on the
+   **output**: source silence is expressed by the slot's absence, not by special
+   content. Machine checks of a compacted projection therefore treat an absent slot as
+   a legal state — omitted ≠ lost; content loss is caught by the identifier
+   code-coverage check and the structural checks (`PLAS.QualityAndRefresh:4` item 4),
+   keeping "the source was silent" and "the render dropped it"
+   machine-distinguishable. The free-form section-naming rule (`ASB.Compaction` /
+   `ECPF.2`) is **not** violated; the notation itself stays owned by
+   `episteme-compaction` and is not restated here.
 
 8. **Name the consumer-normative surface.** The reading agent's obligatory surface is
    `SKILL.md` (routing + collective readiness) + the `episteme` block of the card it
@@ -184,12 +208,14 @@ projection has no frontmatter at all.
 | CC-CPR.2 | Move 1 (delete/externalize) precedes Move 2 (render); `ASB.Compaction` governs the mechanics by reference, and the owner's opt-in consent is recorded. |
 | CC-CPR.3 | The runtime allow-list is present: `SKILL.md` (routing + collective readiness + source pointer), per-card `Trigger` + method `episteme` block, and the `Grounding (FPF)` slot for an FPF-grounded carrier. **No card frontmatter, no `relations.md`.** |
 | CC-CPR.4 | The `E.8`-section CCs (`CC-PB.2`, `CC-PB.7`, `CC-PB.8`) are marked **N/A** for this carrier; routing and split CCs remain mandatory. |
-| CC-CPR.5 | No card frontmatter is carried: identity = filename stem + body H1; local links = `Continues`/`Reopen`; FPF link = the `Grounding (FPF)` slot (non-self-sufficient) or omitted (self-sufficient). |
+| CC-CPR.5 | No card frontmatter is carried: identity = filename stem + body H1; local links = `Continues`/`Reopen`; FPF link = the `Grounding (FPF)` slot (non-self-sufficient) or omitted (self-sufficient — including a framework-root carrier, CC-CPR.12). |
 | CC-CPR.6 | Readiness is declared **only collectively** in `SKILL.md` against the compacted `source-faithful` threshold; there is no per-card `status` (the package is integral). |
-| CC-CPR.7 | The `episteme` split is verified LEAK/DROP-free at authoring; commands/paths/IDs stay verbatim; no load-bearing imperative is flattened. |
+| CC-CPR.7 | The `episteme` split is verified LEAK/DROP-free at authoring; commands/paths/IDs stay verbatim; no load-bearing imperative is flattened; the identifier code-coverage check (`PLAS.QualityAndRefresh:4` item 4, compacted profile) passes — 100% or an allow-list entry per missing identifier. |
 | CC-CPR.8 | Method/procedural cards render under the sanctioned named slot template; free-form section naming is not treated as violated. |
 | CC-CPR.9 | The consumer-normative surface is named; reconstruction (`ECPF.7`) is not required of the consumer. |
 | CC-CPR.10 | `relations.md`/the generator are not shipped by the projection; if a carrier opts to ship a graph, the generator contract + empty-graph stub apply. |
+| CC-CPR.11 | A slot with no content in the source is omitted entirely; placeholder filler (`not stated in source`) is forbidden. A machine check treats an absent slot as a legal state — omitted ≠ lost (content loss is caught by the code-coverage and structural checks). |
+| CC-CPR.12 | On a framework-root carrier the reference slots `Grounding (FPF)`/`Continues`/`Reopen` are omitted and routing lives only as inline claims, preserved verbatim (the graph lives in the canonical `INDEX.md`); non-root FPF-grounded carriers keep the `Grounding` slot unchanged. |
 
 ### PLAS.CompactedProjection:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -204,6 +230,9 @@ projection has no frontmatter at all.
 | Declaring `source-faithful` impossible because `E.8` sections are absent | Read the threshold against the compacted carrier profile, not full structure. |
 | Forcing `E.8` sections back into a compacted card | Use the sanctioned procedural `episteme` slots; mark the `E.8`-section CCs N/A. |
 | Imposing `ECPF.7` reverse-render on the consumer | Name the consumer surface; reconstruction is out of scope for a skill. |
+| Placeholder filler in a sanctioned slot (`Stop: not stated in source`) | Omit the slot entirely: a slot with no source content is dropped, never filled — absence is how the projection says "the source was silent". |
+| A `Grounding`/`Continues` slot duplicating the inline routing on a framework-root carrier | Omit the slots: on a root, routing is inline claims only and the graph lives in the canonical `INDEX.md`. |
+| A failed identifier-coverage check "repaired" by re-rendering the same content | Do not re-render: a re-render of the same content does not return deterministic losses — the repair is targeted, with the missing content explicitly in the context of the repair call. |
 
 ### PLAS.CompactedProjection:9 - Consequences
 
@@ -213,7 +242,10 @@ carrying or checking consumer-unused frontmatter, and without shipping a graph t
 reading agent never uses. The cost is that per-card status and the machine graph move
 entirely to the canonical source, and an FPF-grounded projection must state its
 grounding as a body slot rather than frontmatter — a small, deliberate departure from
-the full carrier's single-home-in-frontmatter rule.
+the full carrier's single-home-in-frontmatter rule. A machine-rendered projection is
+judged as a result: a slot appears only where the source speaks (no placeholder
+noise), a framework root carries its routing inline only, and identifier coverage is
+gated at 100% with an explicit allow-list (`PLAS.QualityAndRefresh`).
 
 ### PLAS.CompactedProjection:10 - Rationale
 
@@ -238,10 +270,13 @@ without inventing a mode.
 | PLAS `PLAS.SkillLayout` (single authored graph home) + `PLAS.PatternBody` (collective readiness) | Adapt | In the projection the graph home is the canonical source; readiness is collective; FPF link is the in-block slot | Reopen on PLAS graph/status revision |
 | FPF `E.4.DPF`/`C.33` (carrier vs edition) + `E.4.PFR:3.2` (one assertion, derived views) | Adopt | Projection → canonical source; per-carrier threshold | Reopen on FPF revision |
 | Feedback `feedback-plas-compacted-projection.md` + `-frontmatter.md` (2026-09-13) | Adapt | The carrier card, the no-frontmatter norm, and the FPF-slot for non-self-sufficient carriers | Reopen on new compacted-carrier signals |
-| Owner ruling on the self-sufficient × compacted intersection (where may wording craft rules be cited at all) | Adopt | Item 5: the craft-rule line lives in the `SKILL.md` boundary statement, never inside an `episteme` block; cited as FPF, not as the carrying skill (`PLAS.GoverningCues:4` item 6) | Reopen when a compacted self-sufficient carrier needs per-block wording provenance |
+| Feedback from a crafted skill: independent audit of a self-sufficient carrier (a craft-rule line carrying the only FPF ID) | Adopt | Item 5: a self-sufficient compacted carrier omits the `Grounding (FPF)` slot and cites no FPF ID; wording discipline stays the author's craft rule | Reopen when a compacted self-sufficient carrier needs in-carrier wording provenance |
+| Feedback from the FPF machine-compaction pilot (2026-10-17/18): `feedback-plas-machine-compaction-empty-slots.md`, `-root-carrier.md`, `-gap-fill.md` | Adopt | Item 3/5/7 + `CC-CPR.11/12` + anti-pattern rows: slot omission without placeholders, framework-root reference-slot omission (routing inline, graph in `INDEX.md`), targeted-repair knowledge (re-render does not return deterministic losses) | Reopen on the next machine-compaction run |
 
 Best-known line: a runtime-only projection — method + trigger + router, no card
-frontmatter, FPF grounding as an in-block slot. Rejected rivals: "keep frontmatter so
+frontmatter, FPF grounding as an in-block slot, a silent source yielding an absent
+slot (never a placeholder), and a framework root routing inline only. Rejected
+rivals: "keep frontmatter so
 the generator works" (circular) and "drop the FPF link too" (ungrounds a
 non-self-sufficient DPF).
 

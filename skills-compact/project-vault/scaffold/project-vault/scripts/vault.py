@@ -232,9 +232,15 @@ def _default_prefix(type_code):
 
 
 def parse_id_parts(id_str):
-    """Split an entity id like 'DEC-0057' / 'TRK-2026-0001' into (prefix, number)."""
+    """Split an entity id like 'DEC-0057' / 'TRK-2026-0001' into (prefix, number).
+
+    A slug suffix is allowed ('DEC-0001-self-sufficient'): the number before the
+    slug is returned, so `next-id` never collides with such an id.
+    """
     s = str(id_str).strip()
     m = re.search(r'^(.*?)(\d+)$', s)
+    if not m:
+        m = re.match(r'^(.*?)(\d+)-[A-Za-z].*$', s)
     if not m:
         return None, None
     return m.group(1), int(m.group(2))
@@ -291,6 +297,11 @@ def check_duplicates(vault_dir):
             if len(files) > 1:
                 problems.append(
                     f"duplicate id '{eid}' in {dirname}/: {', '.join(files)}"
+                )
+        for fn, eid, _prefix, num in items:
+            if num is None:
+                problems.append(
+                    f"unparseable id in {dirname}/{fn}: '{eid}' has no number"
                 )
         for fn, eid, _prefix, _num in items:
             base = fn[:-3]

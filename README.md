@@ -59,6 +59,8 @@ The skills transform the AI into a specialized assistant that follows proven met
   - [Compact Skills](#compact-skills)
     - [🗜️ Business Analysis & Requirements Engineering (compacted)](#️-business-analysis--requirements-engineering-compacted)
     - [🗜️ Project Vault (compacted)](#️-project-vault-compacted)
+    - [🗜️ Episteme Compaction (compacted)](#️-episteme-compaction-compacted)
+    - [🗜️ Pattern Language as Agent Skill (compacted)](#️-pattern-language-as-agent-skill-compacted)
   - [Space Planning \& Organization](#space-planning--organization)
     - [🚿 Bathroom Planner](#-bathroom-planner)
     - [🧥 Wardrobe Planner](#-wardrobe-planner)
@@ -83,7 +85,7 @@ Root framework and pattern library providing auditable thinking, evidence chains
 
 ### 🔬 Episteme Compaction
 
-Lossless compaction of epistemes: prose ↔ compact typed-slot notation at F4-F5 formality level (~65% token savings) with a source-claims vs `[bracketed]` split and reconstruction back to source. Designed for AI-agent or FPF-literate-human output where token economy and auditability matter — diagnostics, architecture decisions, code reviews, status reports, trust assessments, system compositions. This is compaction, NOT narrativization.
+Lossless compaction of epistemes: prose ↔ compact typed-slot notation at F4-F5 formality level (~65% median token savings, measured on the instruction-file corpus) with a source-claims vs `[bracketed]` split and reconstruction back to source. Designed for AI-agent or FPF-literate-human output where token economy and auditability matter — diagnostics, architecture decisions, code reviews, status reports, trust assessments, system compositions. This is compaction, NOT narrativization.
 
 **Depends on:** `fpf-core`
 
@@ -98,6 +100,8 @@ Lossless compaction of epistemes: prose ↔ compact typed-slot notation at F4-F5
 
 **Location:** `skills/episteme-compaction/`
 
+**Compact variant:** `skills-compact/episteme-compaction/` (see [Compact Skills](#compact-skills)).
+
 ### 📖 Pattern Language as Agent Skill (PLAS)
 
 Author and improve a Domain Principle Framework (DPF) or Local Practices Framework (LPF) directly in Agent-skill form (SKILL.md + references/). The edition carrier is the skill itself: `references/*.md` are the canonical pattern bodies — no monolith, no reader-facing publication form.
@@ -110,6 +114,8 @@ Author and improve a Domain Principle Framework (DPF) or Local Practices Framewo
 - Evaluating, improving, refreshing a DPF or LPF as a skill
 
 **Location:** `skills/pattern-language-as-agent-skill/`
+
+**Compact variant:** `skills-compact/pattern-language-as-agent-skill/` (see [Compact Skills](#compact-skills)).
 
 ### 🏗️ Layered Framework Workspace Architecture
 
@@ -261,6 +267,26 @@ Compacted runtime projection of `project-vault`: the same vault schema, inbox �
 **Canonical source:** `skills/project-vault/` (the full, editable LPF carrier).
 
 **Location:** `skills-compact/project-vault/`
+
+### 🗜️ Episteme Compaction (compacted)
+
+Compacted runtime projection of `episteme-compaction`: the same typed-slot rendering pipeline (formality gate → core render → aggregation/trust → evidence/reasoning → distinction compliance → admission), reverse render, and round-trip governance as 8 episteme-block `ECPF.*` patterns. No `INDEX.md`, `relations.md`, graph generator, or evals are shipped — the dependency graph and provenance live in the canonical source. Readiness (collective): `source-faithful`.
+
+**Depends on:** `fpf-core`
+
+**Canonical source:** `skills/episteme-compaction/` (the full, editable carrier).
+
+**Location:** `skills-compact/episteme-compaction/`
+
+### 🗜️ Pattern Language as Agent Skill (compacted)
+
+Compacted runtime projection of `pattern-language-as-agent-skill`: the same DPF/LPF-as-skill authoring patterns — entry route, skill layout, dispatcher, pattern body, governing cues, naming, quality & refresh, self-sufficient variant, and the compacted-projection pattern itself — as episteme-block `PLAS.*` patterns plus a routing `INDEX.md`. Readiness (collective): `source-faithful`.
+
+**Depends on:** `fpf-core`, `agent-skill-builder`, `episteme-compaction`
+
+**Canonical source:** `skills/pattern-language-as-agent-skill/` (the full, editable LPF carrier).
+
+**Location:** `skills-compact/pattern-language-as-agent-skill/`
 
 ## Space Planning & Organization
 

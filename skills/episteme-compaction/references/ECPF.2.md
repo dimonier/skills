@@ -1,7 +1,7 @@
 ---
 id: ECPF.2
 title: "Typed Slot Rendering for Episteme Claims"
-status: source-faithful
+status: seed
 keywords: [typed-slot, episteme-fence, U.-types, sourceClaims, fpfMetadata]
 dependencies:
   builds_on:
@@ -14,22 +14,17 @@ dependencies:
     - A.2
     - A.3.4
     - A.15
+    - ECPF.1
   coordinates_with: []
+  specializes:
+    - NSTD.2
 ---
 
 # ECPF.2 — Typed Slot Rendering for Episteme Claims
 
 > **Trigger:** When a claim currently expressed as free-form prose (F0) must be rendered as a typed, named, bounded slot in a compact episteme block (```episteme id="..." context="..."``` code fence).
 >
-> **Governing FPF patterns:**
->   → A.6.3.RT (Representation-Scheme Transition — the forward render: prose → typed slots)
->   → A.6.3 (Epistemic Viewing umbrella)
->   → E.10.D2 (Describe_EoC_DescEp morphism)
->   → C.2.1 (U.Episteme slot relation / EpistemeSlotRelation)
->   → A.6.5 (U.RelationSlotDiscipline)
->   → A.1 / A.2 / A.3.4 / A.15 (U.-type vocabulary and role-method-work alignment)
 > **Type:** DPF pattern body
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `TypedSlotRendering@Context`, the act of replacing a free-form prose claim with a U.-typed slot in an compact episteme output block.
@@ -141,6 +136,20 @@ section:
 10. `[evidence]` — optional. Only when source provides evidence provenance.
 11. **No fabricated metadata.** Source has no evidence → no `[evidence]`. No trust claim → no `[assurance]`. No hypothesis generation → no `[reasoning]`. No composition → no `[aggregation]`.
 
+**FACTORING (normative):** when several **consecutive** claims share the **identical** leading phrase, hoist the shared phrase into its own parent line and keep only the varying tails as indented sub-claims. Factor only when the parent+tail combination reconstructs each original proposition exactly: factoring changes surface form only — claim boundaries, ClaimGraph content, and claim polarity are unchanged. Reconstruction (ECPF.7) re-expands factored hoists by re-attaching the parent to each tail. Typical locus: routing sections (`NotThisPatternWhen`, `route through`).
+
+```text
+NotThisPatternWhen:
+  temporal wording is ordinary explanation changing no practical use
+  result needed is only positive temporal-aspect claim → C.27.TA
+  question is:
+    measurement construction or comparability → C.16
+    transition law, simulation, prediction, or control model → A.3.3
+    bounded transformation → A.3.4
+```
+
+**Prohibition claims (normative):** negation preserves the claim's identifiers. A prohibitory claim ("X does not create Y", "fields typed by existing `U.KindRef`, not by new kinds") is a claim asserted-negatively, not a non-asserted claim: render its identifiers verbatim and the substance of the prohibition compactly. Compactness comes from compressing the prohibition's wording, never from dropping its subjects.
+
 **`[style]` — form descriptor (normative):**
 
 `[style]` is an optional fpfMetadata section that captures the source's **form** (genre, register, voice, devices, signature) for use during reconstruction. Unlike other `[bracketed]` sections, `[style]` is **read as a form instruction** by the reconstructor — it guides the shape of generated prose without its lines ever becoming labelled claims.
@@ -157,7 +166,7 @@ Non-bracketed content = sourceClaims. `[bracketed]` sections = fpfMetadata. Reco
 
 sourceClaims MUST contain **only propositions present in or directly recoverable from the source**. Interpretation, strategy analysis, method-step labelling, cross-episode generalization, and conclusions the source does not state are **fpfMetadata**, not sourceClaims. They go into a `[bracketed]` section (`[reasoning]`, `[analysis]`, or `[assurance]` as appropriate) so they are **omitted on reconstruction**.
 
-Litmus test: *"Is this claim asserted by the source, or inferred by the renderer?"* Inferred → bracket it.
+Litmus test: *"Is this claim asserted by the source, or inferred by the renderer?"* Inferred → bracket it. Assertion includes negative/prohibitory assertions: a prohibition is asserted-negatively, and its identifiers are asserted (see Prohibition claims below).
 
 **Common rendering patterns (illustrative, not normative):**
 
@@ -362,6 +371,10 @@ The second drift is fabricated metadata: an agent adds `[evidence]` or `[reasoni
 
 The third drift is **interpretation-in-sourceClaims**: the agent places derived analysis (strategy, method-step labels, outcome generalization, cross-episode pattern) in non-bracketed sections, so it leaks into the reconstruction as if it were source text. The repair: apply the litmus test per claim ("asserted by source, or inferred by renderer?"); move inferred content to a `[bracketed]` metadata section.
 
+The fourth drift is **prohibition-dropping**: identifiers that appear only in negative/prohibitory claims vanish from the block, silently breaking the lossless-sourceClaims contract and the routing those identifiers carry. The repair: a prohibition is a claim asserted-negatively — keep its identifiers verbatim and compress its wording only.
+
+The fifth drift is **over-factoring**: a hoisted shared prefix changes claim boundaries so that parent+tail no longer reconstructs the original propositions (claims merged or split). The repair: factor only an identical leading phrase over consecutive claims and verify the parent+tail round-trip.
+
 ### ECPF.2:7 - Conformance Checklist
 
 | Check | Passing condition |
@@ -376,6 +389,8 @@ The third drift is **interpretation-in-sourceClaims**: the agent places derived 
 | CC-ECPF2.8 Output language is English | All claim values in English (exceptions: proper names, domain terms, wordplay, quoted material). |
 | CC-ECPF2.9 No fabricated metadata | No `[bracketed]` section present without source justification. |
 | CC-ECPF2.10 `[aggregation]` all-or-nothing | If present → all five Quintet invariants and aggregation fields present. |
+| CC-ECPF2.11 Shared leading phrase factored | Consecutive claims with an identical leading phrase are rendered as hoisted parent + varying tails; parent+tail reconstructs each original proposition. |
+| CC-ECPF2.12 Prohibition identifiers preserved | Identifiers appearing in negative/prohibitory claims are present verbatim in sourceClaims; the prohibition's substance is rendered compactly. |
 
 ### ECPF.2:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -386,6 +401,9 @@ The third drift is **interpretation-in-sourceClaims**: the agent places derived 
 | Fabricated metadata | `[evidence]`, `[reasoning]`, `[assurance]` blocks not in source. | Remove any `[bracketed]` section source does not contain. |
 | Incomplete aggregation | `[aggregation]` present but invariants or fields missing. | All-or-nothing: fill all fields or remove `[aggregation]`. |
 | Type-invention | Non-existent U.-type used. | Restrict to the U.-type quick reference. |
+| Unfactored repetition | Consecutive claims repeat the same leading phrase in each line; routing sections inflate. | Hoist the identical shared leading phrase into a parent line; keep only varying tails as sub-claims. |
+| Over-factoring | A hoisted parent changes claim boundaries: parent+tail no longer reconstructs the original propositions (claims merged or split). | Factor only an identical leading phrase over consecutive claims; verify the parent+tail round-trip. |
+| Dropped prohibition subjects | Identifiers occurring only in negative/prohibitory claims disappear; routing and prohibition semantics are lost. | Keep identifiers verbatim; compress the prohibition's wording, never its subjects. |
 
 ### ECPF.2:9 - Consequences
 
@@ -412,18 +430,6 @@ Typed slot rendering is the core episteme compaction pattern. The single Epistem
 
 ### ECPF.2:12 - Relations
 
-- **Specializes:** `NSTD.2` (Structure-to-Sequence Ordering) — ECPF.2 adds FPF-specific slot ordering and typing rules.
-- **Uses:** `A.6.3` (Epistemic Viewing) — umbrella governing the viewing/compaction operation.
-- **Uses:** `A.6.3.RT` (Representation-Scheme Transition) — the forward render: prose → typed slots.
-- **Uses:** `A.1` (Holonic Foundation) — for U.Entity, U.Holon, U.System, U.Episteme types.
-- **Uses:** `A.2` (Role Taxonomy) — for U.Role, U.RoleAssignment, U.Capability.
-- **Uses:** `A.3.4` (U.Transformation) — for bounded change as narrative unit.
-- **Uses:** `A.6.5` (U.RelationSlotDiscipline) — for slot typing discipline.
-- **Uses:** `A.15` (Role-Method-Work Alignment) — for U.Method, U.MethodDescription, U.Work distinctions.
-- **Uses:** `C.2.1` (U.EpistemeSlotRelation) — for output ontology: EntityOfConcern, ClaimGraph, ReferenceScheme.
-- **Uses:** `E.10.D2` (EntityOfConcern/DescriptionEpisteme) — for the Describe_EoC_DescEp boundary.
-- **Follows:** `ECPF.1` — formality must be selected before typing is applied.
-- **Precedes:** `ECPF.3`, `ECPF.4`, `ECPF.5` — typing must be in place before aggregation, evidence, or distinction rules apply.
-- **Inverse of:** `ECPF.7` — the reverse render (notation → prose); ECPF.7 reconstructs what ECPF.2 compacts.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.2:End

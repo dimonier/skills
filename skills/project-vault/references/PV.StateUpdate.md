@@ -81,7 +81,14 @@ complementary risk is over-creating cards for transient observations.
        and `characteristic` (only for `decision_type: adr`) — filled at creation, even
        for an `open` card.
      - `decision_owner` — appears at the `proposed` stage (a specific person is involved).
-     - `decision_date` — only at `accepted`.
+     - `decision_date` and `supersedes` — filled together at the move to `accepted`;
+       before that move, a replacement link on a `proposed` card is described in
+       words in "Revision history".
+    - **Placeholder card vs superseding card:** a card opened for an unformed
+      position (`status: open`, the decision not taken) is worked in place — fill the
+      same card (options, comparison, solution) and move `open` to `proposed` or
+      `accepted`; a new card with `supersedes` is created only when an *already
+      formed* position (`proposed`/`accepted`) is replaced by a different one.
    - "Considered options" ≥ 2 → fill "Option comparison"; one option → "single option".
      A contradiction is laid out here: two incompatible positions, one card.
    - Always fill "Revisit conditions"; `revisit_by` or an open-ended note.
@@ -185,6 +192,8 @@ filter ("strategic vs transient") are the two counterweights.
 | CC-SU.7 | A card is created only for a strategic/long-lived position; a weekly/one-off one is filed as capture context or a signal in a long-term card, not as a standalone card. |
 | CC-SU.8 | The card body contains no personal names/surnames and no "owner"-style attribution; attribution is by role/situation, and a specific person is recorded only in the frontmatter field `decision_owner`. |
 | CC-SU.9 | A repository working document already reflected in the vault is retired via Input 3 (capture → repoint references → move operational parts → remove the duplicate), not re-captured as new entities. |
+| CC-SU.10 | A card opened for an unformed position (`status: open`, the decision not taken) is worked in place: fill the same card, move `open` to `proposed` or `accepted`, and record the step in "Revision history". A new card with `supersedes` is created only when an *already formed* position (`proposed`/`accepted`) is replaced by a different one. |
+| CC-SU.11 | `supersedes` and `decision_date` are filled together at the move to `accepted`; before that move, a replacement link on a `proposed` card is described in words in "Revision history". |
 
 ### PV.StateUpdate:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -193,6 +202,8 @@ filter ("strategic vs transient") are the two counterweights.
 | `accepted` without explicit approval | `proposed` + "pending owner confirmation". |
 | A card for editorial/summary content | Context in the capture header; no card. |
 | Duplicate card on a decision change | Edit the same card + "Revision history". |
+| A new card with `supersedes` for a card that holds only an unformed position (`open`) | Work the position in the same card; move `open` → `proposed`/`accepted`. |
+| `supersedes`/`decision_date` filled on a `proposed` card | Fill both fields at the move to `accepted`; describe the replacement link in words before that. |
 | A capture/artifact reference in the card body | Only card-ID and URL; the rest in the frontmatter. |
 | An inline source path or entity ID in the card body (incl. "External signals"/"Revision history") | Verbal source name in the text; path/ID to the frontmatter (`sources`/`references`). |
 | An inline pattern/framework ID in the card body (e.g. `ME.3`, `C.*`) | Describe the pattern verbally; never by its ID. |

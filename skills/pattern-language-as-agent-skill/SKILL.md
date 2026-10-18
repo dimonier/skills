@@ -9,7 +9,7 @@ description: |
 
 # Pattern Language as Agent Skill (PLAS)
 
-**Depends on:** FPF (governing method `E.4.DPF` + its coordinates; available as the `fpf-core` skill), `create-agent-skill` (skill carrier mechanics)
+**Depends on:** FPF (governing method `E.4.DPF` + its coordinates; available as the `fpf-core` skill), `agent-skill-builder` (skill carrier mechanics)
 **Bounded context:** authoring, using, and evolving a DPF or LPF whose sole carrier is an Agent skill
 **Edition carrier = skill:** `references/*.md` are the canonical pattern bodies — an access-facing carrier bearing the edition; there is no monolith and no reader-facing publication form (see `references/PLAS.SkillLayout.md`).
 
@@ -44,8 +44,8 @@ closing the loop.
 - **Index first, then "no".** Before looking for a pattern, check
   `references/INDEX.md`. If the id is not listed there, the pattern does not
   exist — answer "no"; do not open files searching for it.
-- **Read once.** Once a file has been read, do not open it again; refer to what
-  was already read.
+- **Read once.** Do not reopen a file you have already read — reuse its
+  already-read content from your context.
 
 ## Source (single surface)
 
@@ -60,7 +60,7 @@ graph has one authored home
 projection of the **intra-LPF Specialization** graph (`scripts/build_relations.py`),
 never hand-edited. FPF content edges and governing cues live **only** in the
 frontmatter — not repeated in card bodies or in `relations.md`. Carrier mechanics
-follow `create-agent-skill`.
+follow `agent-skill-builder`.
 
 ## references/ status
 
@@ -75,7 +75,7 @@ real skill applied it. Four stay `seed` with the reason named: `PLAS.EntryRoute`
 `E.21` result yet — repairs alone do not promote it).
 
 **Readiness mode (declared collectively, per package):** `source-faithful` —
-faithful to FPF (`E.4.DPF`, `E.8`, `E.4.PFR`) + `create-agent-skill`; **not**
+faithful to FPF (`E.4.DPF`, `E.8`, `E.4.PFR`) + `agent-skill-builder`; **not**
 `case-validated`. The package passed the per-coordinate `E.21` evaluation and four
 heterogeneous applications; `case-validated` is withheld because the bodies still lack a
 filled worked case, a counter-case and transfer coverage, one completed `E.8:11`
@@ -99,13 +99,22 @@ present + LEAK/DROP-free split + complete routing + source/edition citation, plu
 full-structure threshold. The `E.8`-section CCs are marked N/A for this carrier; a
 compacted card carries **no frontmatter** — identity is the filename stem + body H1,
 local links are `Continues`/`Reopen`, and the FPF link is a single in-block
-`Grounding (FPF)` slot. The dependency graph and provenance live in the canonical
+`Grounding (FPF)` slot. A slot renders only where the source speaks — a slot with no
+source content is omitted entirely, never placeholder-filled — and on a
+framework-root carrier (one that grounds itself in no external FPF) those reference
+slots are omitted too, with routing living only as inline claims in the body and the
+graph in the canonical `INDEX.md` (`PLAS.CompactedProjection:4` items 5/7). The
+dependency graph and provenance live in the canonical
 source, not in the projection.
 
-**Provenance of the last pass.** A wording-pass (`PLAS.QualityAndRefresh:4` item 3,
+**Provenance of the last passes.** A wording-pass (`PLAS.QualityAndRefresh:4` item 3,
 `CC-QR.8`) over every hand-authored body and this file ran on 2026-10-13; it produced the
-craft-rule citation rule, the source-naming rule, and the `:5` marker and status
-actualizations. Before/after evidence for disputed passages stays in the project vault.
+source-naming rule and the `:5` marker and status actualizations. A second pass on
+2026-10-14 removed the mandatory self-sufficient craft-rule line and put behavioral rules
+into the imperative. A source-transfer pass (item 8) applied the FPF
+machine-compaction pilot feedback — DEC-0042/0044/0045/0047 — to
+`PLAS.CompactedProjection` and `PLAS.QualityAndRefresh` (both projections) on
+2026-10-18. Before/after evidence for disputed passages stays in the project vault.
 
 **Self-assessment (reflexive):** this framework runs its own loop. Passed: `E.4.PFAD`
 outcome + `E.9` DRR (process state held outside the skill), coverage map and representative
@@ -124,9 +133,11 @@ attachment, renaming a marker beyond the language rule of `PLAS.PatternBody:4` i
 intent — **ask the owner before acting**; do not resolve it silently. This applies
 both when authoring a new DPF-skill and when revising an existing one.
 
-- **Deployment is owner-owned.** The authoring agent edits only the repo carrier;
-  the installed copy in the user-level skills directory is read-only and is synced
-  exclusively by the owner (`PLAS.SkillLayout:4` item 12).
+- **Deployment is owner-owned.** The authoring agent edits only the repo carrier —
+  authored at `<project>/skills/<skill-name>/` (full carrier) or
+  `<project>/skills-compact/<skill-name>/` (compacted projection); the installed copy
+  in the user-level skills directory is read-only and is synced exclusively by the
+  owner (`PLAS.SkillLayout:4` item 12).
 
 ## Evolution
 

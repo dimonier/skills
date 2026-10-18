@@ -93,9 +93,11 @@ there is no manual `_index.md`. Finding:
 
 **ID allocation.** New IDs (`DEC`/`TRK`) — only from the CLI
 `python project-vault/scripts/vault.py next-id` (or `next-id TRK`). IDs are
-monotonic and not reused; closing an entity does not free its number. Integrity is
-checked by `python project-vault/scripts/vault.py check` (no duplicates or ID
-desynchronization).
+monotonic and not reused; closing an entity does not free its number. An id may
+carry a slug suffix (`DEC-0001-slug`); `next-id` reads the number before the slug,
+so a slug id never causes a collision. Integrity is
+checked by `python project-vault/scripts/vault.py check` (no duplicates, no ID
+desynchronization, no id without a number).
 
 **CLI path.** The script lives in the repository at `project-vault/scripts/vault.py`
 (copied with the scaffold at init — see `PV.Init`). Invoked from the repository root:
@@ -129,7 +131,7 @@ what the schema provides: a single carrier and machine findability.
 | CC-VS.3 | IDs are issued only via `vault.py next-id`; monotonic, not reused. |
 | CC-VS.4 | Discovery is reachable via `grep`/`SocratiCode`/`ls`. |
 | CC-VS.5 | Closed entities stay in place with a `status` in the frontmatter, without an `archive/` mirror. |
-| CC-VS.6 | `vault.py check` passes with no duplicates and no ID desynchronization. |
+| CC-VS.6 | `vault.py check` passes with no duplicates, no ID desynchronization, and no id without a number. |
 
 ### PV.VaultSchema:8 - Common Anti-Patterns and How to Avoid Them
 

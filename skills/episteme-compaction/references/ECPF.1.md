@@ -1,7 +1,7 @@
 ---
 id: ECPF.1
 title: "Formality-Level Selection for Episteme Compaction"
-status: source-faithful
+status: seed
 keywords: [formality, F-level, consumer, decision-table, hybrid]
 dependencies:
   builds_on:
@@ -10,18 +10,15 @@ dependencies:
   coordinates_with:
     - A.6.3.CR
     - A.6.3.CSC
+  specializes:
+    - NSTD.1
 ---
 
 # ECPF.1 — Formality-Level Selection for Episteme Compaction
 
 > **Trigger:** When an agent or FPF author must decide the formality level of an output (F0 plain prose vs F4-F5 compact episteme notation vs F3 hybrid) before rendering, and the wrong choice would waste tokens or hide information.
 >
-> **Governing FPF patterns:**
->   → C.2.3 (Unified Formality Characteristic F — the F0-F9 scale)
->   → A.6.3 (Epistemic Viewing — umbrella; formality gates the viewing/compaction operation)
->   → A.6.3.CR / A.6.3.CSC (the two rendering modes: conservative fidelity vs controlled loss)
 > **Type:** DPF pattern body
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `FormalityLevelDecision@Context`, a DPF-local record for selecting the appropriate FPF formality level for one rendering task.
@@ -107,7 +104,7 @@ Rule: if the task asks the output to **reconstruct to something like the source*
 
 **Tell:** An agent receives a casual question from a human user: "what does this error mean?" The consumer is non-technical, the task is explanation. The agent stays at F0 and writes plain English. No episteme notation is used.
 
-**Show:** An agent writes a status report consumed by both an AI supervisor (needs F4-F5) and a human PM (needs F0). The agent renders an F4-F5 `Status(...)` block followed by a one-sentence plain summary: "Project is on track at 72% completion, ETA July 10."
+**Tell:** An agent writes a status report consumed by both an AI supervisor (needs F4-F5) and a human PM (needs F0). The agent renders an F4-F5 `Status(...)` block followed by a one-sentence plain summary: "Project is on track at 72% completion, ETA July 10."
 
 ### ECPF.1:6 - Bias-Annotation
 
@@ -153,10 +150,6 @@ Formality selection is the first rendering decision because it gates all subsequ
 
 ### ECPF.1:12 - Relations
 
-- **Specializes:** `NSTD.1` (Source-Structure Intake and Narrative Purpose) — ECPF.1 adds FPF-specific formality selection rules.
-- **Uses:** `C.2.3` (Unified Formality Characteristic F) — for the F0-F9 scale definition.
-- **Uses:** `A.6.3` (Epistemic Viewing) — umbrella governing the viewing/compaction operation; formality gates it.
-- **Uses:** `A.6.3.CR` / `A.6.3.CSC` — the two rendering modes (`retelling-fidelity` = CR-conservative; `structural-analysis` = CSC-controlled-loss).
-- **Precedes:** `ECPF.2` — formality must be selected before typed slot rendering is applied.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.1:End

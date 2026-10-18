@@ -1,26 +1,28 @@
 ---
 id: ECPF.6
 title: "Episteme Compaction Quality Evaluation and Admission"
-status: source-faithful
+status: seed
 keywords: [quality, evaluation, admission, compactness, verdict]
 dependencies:
-  builds_on: []
+  builds_on:
   coordinates_with:
     - E.21
     - E.22
     - E.23
+    - ECPF.1
+    - ECPF.2
+    - ECPF.3
+    - ECPF.4
+    - ECPF.5
+  specializes:
+    - NSTD.6
 ---
 
 # ECPF.6 — Episteme Compaction Quality Evaluation and Admission
 
 > **Trigger:** When a compact-episteme rendering must be evaluated for quality before admission, against structural dimensions (not fluency), and proceeding without evaluation would admit hidden defects.
 >
-> **Governing FPF patterns:**
->   → E.21 (Pattern Quality Evaluation)
->   → E.22 (Quality Evaluation Framing)
->   → E.23 (Repeated Improvement)
 > **Type:** DPF evaluation pattern
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `EpistemeCompactionQualityResultRow@Context`, a DPF-local evaluation record for one episteme compaction version evaluated for one declared use.
@@ -176,10 +178,6 @@ Quality evaluation is the last rendering step because it gates admission. Withou
 
 ### ECPF.6:12 - Relations
 
-- **Specializes:** `NSTD.6` (Declared-Use Narrative Rendering Quality Evaluation) — ECPF.6 adds FPF-specific quality dimensions.
-- **Uses:** `ECPF.1`, `ECPF.2`, `ECPF.3`, `ECPF.4`, `ECPF.5` — dimensions correspond to pattern compliance.
-- **Coordinates with:** `E.22` (Quality Evaluation Framing) and `E.23` (Repeated Improvement) — for improvement loop.
-- **Coordinates with:** `E.21` (Pattern Quality Evaluation) — for full pattern-quality evaluation when needed.
-- **Exits to:** `NSTD.6` when evaluating general narrative quality rather than FPF structural quality.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.6:End

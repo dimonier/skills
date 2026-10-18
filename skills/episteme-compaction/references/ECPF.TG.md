@@ -1,7 +1,7 @@
 ---
 id: ECPF.TG
 title: "Transformation Governance"
-status: source-faithful
+status: seed
 keywords: [round-trip, drift, idempotence, boundary, governance]
 dependencies:
   builds_on:
@@ -9,17 +9,16 @@ dependencies:
   coordinates_with:
     - A.6.3.CR
     - A.6.3.CSC
+    - ECPF.2
+    - ECPF.7
+  specializes: []
 ---
 
 # ECPF.TG — Transformation Governance
 
 > **Trigger:** When compact episteme blocks and prose are transformed back and forth across multiple passes, and round-trip idempotence (sourceClaims/fpfMetadata stability) must hold structurally.
 >
-> **Governing FPF patterns:**
->   → A.6.3 (Epistemic Viewing — umbrella for the representation-scheme transitions)
->   → A.6.3.CR / A.6.3.CSC (the fidelity disciplines the two directions are held to)
 > **Type:** DPF pattern body (cross-cutting: governs the composition of `ECPF.2` and `ECPF.7`)
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `RoundTripGovernance@Context`, the boundary rule that keeps the episteme↔prose round-trip idempotent across multiple passes by different agents.
@@ -165,8 +164,6 @@ The drift mechanism is a boundary failure, not an agent failure, so the governan
 
 ### ECPF.TG:12 - Relations
 
-- **Builds on (FPF):** `A.6.3` (Epistemic Viewing — umbrella), `A.6.3.CR` / `A.6.3.CSC` (fidelity disciplines).
-- **Coordinates with:** `ECPF.2` (forward render) and `ECPF.7` (reverse render) — this pattern governs their composition across passes, delegating the directions to them.
-- **Precedes:** nothing — it is loaded last in the round-trip chain, when the two directions are already composed.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.TG:End

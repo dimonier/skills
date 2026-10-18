@@ -1,7 +1,7 @@
 ---
 id: ECPF.7
 title: "Reconstruction from Episteme Notation to Prose"
-status: source-faithful
+status: seed
 keywords: [reconstruction, reverse-render, source-return, style, round-trip]
 dependencies:
   builds_on:
@@ -9,22 +9,17 @@ dependencies:
     - A.6.3.CR
     - A.6.3.CSC
     - A.6.3.NAR
+    - ECPF.2
   coordinates_with:
     - E.17.EFP
+  specializes: []
 ---
 
 # ECPF.7 — Reconstruction from Episteme Notation to Prose
 
 > **Trigger:** When a compact episteme block (```episteme id="..." context="..."``` code fence) must be reconstructed into prose, and the result must recover the source's claims without leaking FPF-computed metadata or FPF-internal terminology.
 >
-> **Governing FPF patterns:**
->   → A.6.3.RT (Representation-Scheme Transition — the reverse render: notation → prose)
->   → A.6.3.CR (Conservative Retextualization discipline — entity-of-concern-preserving, no claim widening)
->   → A.6.3.CSC (Controlled Semantic Coarsening — source-return, loss visibility)
->   → A.6.3.NAR (Structure-to-Narrative Rendering — restoring connected narrative form: genre/voice, `[style]`)
->   → E.17.EFP (SourcePinnedExplanation — source-return classification)
 > **Type:** DPF pattern body
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `ReconstructionFromNotationToProse@Context`, the reverse render that maps a compact episteme (typed-slot notation) back into source-genre prose.
@@ -86,8 +81,9 @@ Apply the reverse render: `A.6.3.RT` (notation → prose) with `A.6.3.CR` conser
 | `Setup:` / `Encounters:` section labels | Dissolve into narrative flow; no heading |
 | `pattern: Predator threatens → sings → rolls away` | Re-expand each encounter as its own passage |
 | `each encounter extends escaped-from list by one` | Actually list the growing sequence per encounter |
+| `question is:` hoisted parent + indented tails (FACTORING) | Re-attach the parent to each tail: one full sentence per original claim |
 
-Section names of the Episteme are **scaffolding, not prose headings.** Do NOT emit them as titles/labels. Pattern-compressed repetition — `pattern: X → Y → Z`, `each encounter extends … by one` — MUST be re-expanded into concrete instances matching the source's own unfolding.
+Section names of the Episteme are **scaffolding, not prose headings.** Do NOT emit them as titles/labels. Pattern-compressed repetition — `pattern: X → Y → Z`, `each encounter extends … by one` — MUST be re-expanded into concrete instances matching the source's own unfolding. Factored hoists (FACTORING, ECPF.2:4) are re-expanded the same way: re-attach the parent line to each sub-claim, restoring each full original proposition.
 
 **Rule 4 — `[style]` consumption.** If `[style]` is present, the reconstruction MUST adopt its genre, register, voice, and devices, and reproduce any `signature` verbatim. `[style]` is read as a form instruction (the one `[bracketed]` section consumed-not-dropped); its lines never appear as labelled claims. All other `[bracketed]` sections remain omitted.
 
@@ -162,7 +158,7 @@ The third bias is form flattening: the reconstructor emits a labelled dump of se
 | CC-ECPF7.1 Source-claims only | Reconstructed prose contains only sourceClaims; no fpfMetadata content (F_eff, R_eff, Quintet, emergence, Assurance, cutset). |
 | CC-ECPF7.2 Terms translated | No `U.*`, `Tᴰ`/`Tᴿ`, `[confidence]`, `[src]`, `[pending]`, `Γ_*`, or mereological terms remain in prose. |
 | CC-ECPF7.3 Scaffolding dissolved | Episteme section names are not emitted as headings or labels. |
-| CC-ECPF7.4 Pattern re-expanded | Pattern-compressed repetition is re-expanded into concrete instances. |
+| CC-ECPF7.4 Pattern re-expanded | Pattern-compressed repetition is re-expanded into concrete instances; factored hoists re-attach the parent to each tail. |
 | CC-ECPF7.5 Connected narrative | Reconstruction reads as connected prose in the source's genre/voice, not a labelled dump. |
 | CC-ECPF7.6 `[style]` consumed | If `[style]` present, its genre/register/voice/devices are adopted and `signature` reproduced verbatim. |
 | CC-ECPF7.7 Source-return stated | Reconstruction is classified `SourcePinnedExplanation` (orientation only). |
@@ -194,9 +190,6 @@ The reverse render is a distinct pattern from the forward render (ECPF.2) becaus
 
 ### ECPF.7:12 - Relations
 
-- **Builds on (FPF):** `A.6.3.RT` (reverse render), `A.6.3.CR` (conservative discipline), `A.6.3.CSC` (source-return), `A.6.3.NAR` (form restoration).
-- **Uses (FPF):** `E.17.EFP` (SourcePinnedExplanation — source-return classification).
-- **Inverse of:** `ECPF.2` — the forward render; ECPF.7 is its reverse operation.
-- **Coordinates with:** `ECPF.TG` — the round-trip governance pattern that constrains the composition of ECPF.2 and ECPF.7 across passes.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.7:End

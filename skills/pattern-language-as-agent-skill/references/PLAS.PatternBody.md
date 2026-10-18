@@ -17,7 +17,7 @@ dependencies:
 
 > **Trigger:** When drafting or revising a single pattern in `references/`.
 > **Skill dependencies:**
->   → create-agent-skill (atomicity)
+>   → agent-skill-builder (atomicity)
 
 ---
 
@@ -39,7 +39,7 @@ actually is. All break atomic loading or honesty.
 
 | Force | Settlement |
 |---|---|
-| Atomic load vs coverage | One pattern per file; split by action, not domain (`create-agent-skill`). |
+| Atomic load vs coverage | One pattern per file; split by action, not domain (`agent-skill-builder`). |
 | E.8 completeness vs skeleton | Canonical sections present with a usable Solution, not empty headings. |
 | Seed honesty vs overclaim | Mark a body `seed` until it passes its declared readiness threshold. |
 | Faithful vs validated | `source-faithful` readiness ≠ `case-validated` readiness; for FPF-grounded cards the mode is declared collectively in `SKILL.md` and `status` names only the level; a self-sufficient card (`PLAS.SelfSufficient`) carries the mode in `status`. |
@@ -78,7 +78,7 @@ actually is. All break atomic loading or honesty.
 4. **Fill Trigger** (unlike auto-decomposed FPF refs): state the situation that loads
    the card. Do **not** repeat the FPF governing cues in the body — they have their
    single home in the frontmatter `dependencies` (`PLAS.GoverningCues`). A
-   `Skill dependencies` block lists non-FPF skill deps (e.g. `create-agent-skill`).
+   `Skill dependencies` block lists non-FPF skill deps (e.g. `agent-skill-builder`).
 5. **Keep the body header free of duplicated links.** No `Governing FPF patterns`
    block and no `→ E.*` cue list in the body (`PLAS.GoverningCues`); no filesystem
    path leaves this skill. A self-sufficient body states its boundary in prose
@@ -129,6 +129,15 @@ actually is. All break atomic loading or honesty.
    legitimate for a single-approved-source DPF — do not fabricate "отклонено"
    rows; the column exists for the moment adaptation/rejection actually happens
    (e.g. a new source edition).
+10. **Write behavioral rules in the imperative.** A rule addressed to the executor
+    states an explicit action — what to do and, where it matters, what not to do
+    ("do not reopen a file you have already read; reuse its content") — never a
+    passive description of state ("a file once read is not reopened"). Keep
+    descriptive/declarative content descriptive: bounded context, section
+    semantics, SoTA tables, and the problem frame state a condition, not an
+    action. This follows the `skill-creator` convention ("prefer the imperative
+    form in instructions") and is checked by reading, not by layout
+    (`PLAS.QualityAndRefresh:4` item 3).
 
 ### PLAS.PatternBody:5 - Archetypal Grounding
 
@@ -157,6 +166,7 @@ declared reader, not whether the headings are present.
 | CC-PB.7 | Source diagrams/artifacts are reduced to conformance-relevant rules, not reconstructed in the body; source-referenced attachments are preserved in `assets/`; an embedded draw.io `<svg>` is recovered from `content` and saved as `.drawio` (wrapper dropped, SVG/PNG not regenerated). The recovery itself is author's work: its description lives in the `relations.md` source/edition citation block, and the body carries only the `assets/` pointer. |
 | CC-PB.8 | `:11 SoTA-Echoing` has a per-row reopen condition; all-"Принято" for a single-approved source is legitimate. **N/A** for a compacted carrier (`PLAS.CompactedProjection`), where provenance moves to the `relations.md` citation + `NOTICE.md`. |
 | CC-PB.9 | `:5` carries **one** marker form (narrative example or artifact reference), not a pair, and that marker's label matches the language of the body (`Tell.`/`Show.` in English bodies, `Пример:`/`Артефакт:` in Russian ones). |
+| CC-PB.10 | A behavioral rule addressed to the executor is written in the imperative (what to do / what not to do); descriptive/declarative content stays descriptive. |
 
 ### PLAS.PatternBody:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -176,6 +186,7 @@ declared reader, not whether the headings are present.
 | Deciding an ambiguous judgment silently | Ask the owner before acting (drop source content, place an attachment, translate/rename markers). |
 | Author's work evidence inside a card body ("diagrams recovered from the draw.io wrapper, reduced to rules") | Keep the *move* in the body; move the description of the work to the `relations.md` source/edition citation block, leaving an `assets/` pointer (`CC-PB.7`). |
 | `Tell.` treated as needing a matching `Show.` (or vice versa) | They are alternative forms of `:5`; use the one the available reference supports (`CC-PB.9`). |
+| Behavioral rule written as a passive description ("a file once read is not reopened") | Rewrite as an imperative ("do not reopen a file you have already read; reuse its content"). |
 
 ### PLAS.PatternBody:9 - Consequences
 
@@ -196,11 +207,12 @@ disclosure.
 | Source line | Adopt/adapt/reject | Locus in this card | Boundary |
 |---|---|---|---|
 | FPF `E.8` canonical body (13 sections, H-1…H-10) | Adopt | One `E.8` body per `references/` file, verbatim section order | Reopen on FPF `E.8` revision |
-| `create-agent-skill` "Atomicity: split by action, not by domain" | Adapt | "One pattern per file" (action split), not "one domain per file" | Reopen when the atomicity guidance changes |
+| `agent-skill-builder` "Atomicity: split by action, not by domain" | Adapt | "One pattern per file" (action split), not "one domain per file" | Reopen when the atomicity guidance changes |
 | FPF `E.21` pattern quality | Adopt | Bodies stay `seed` until the named readiness mode's threshold is met; for FPF-grounded cards the mode (`source-faithful` vs `case-validated`) is declared collectively in `SKILL.md`, a self-sufficient card carries it in `status` | Reopen on `E.21` revision |
 | `agent-skill-builder` `ASB.Compaction` (compacted carrier; episteme-block bodies) | Adapt | Sections 1–13 / `:11` CCs marked N/A; no card frontmatter; FPF link as an in-block `Grounding (FPF)` slot; readiness threshold read against the compacted carrier profile (`PLAS.CompactedProjection`) | Reopen if the compaction/PLAS boundary changes |
 | Feedback from a crafted skill: prose review (draw.io recovery instruction pulled the work description into a card body) | Adopt | Item 8 and `CC-PB.7`: the recovery move stays in the body, its provenance moves to the `relations.md` citation block; anti-pattern row in `:8` | Reopen when the source-attachment/provenance boundary is restated |
 | Owner ruling on `:5` markers (Russian skills read `Tell.`/`Show.` as a required pair) | Adopt | Item 3 alternative-forms rule, `CC-PB.9`, anti-pattern row | Reopen on `E.8` `:5` form change in FPF |
+| `skill-creator` "Prefer using the imperative form in instructions" + feedback from a crafted skill (a passive behavioral rule read as a state description) | Adopt | Item 10 and `CC-PB.10`: behavioral rules are imperative; descriptive content stays descriptive | Reopen when the skill-creator writing convention changes |
 
 Best-known line: `E.8` bodies with atomic skill loading. Rejected rival: "several patterns per
 file" (mini-monolith body) — dropped.

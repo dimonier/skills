@@ -17,7 +17,7 @@ dependencies:
 
 > **Trigger:** When writing or revising the `SKILL.md` of a DPF-skill.
 > **Skill dependencies:**
->   → create-agent-skill (description trigger, progressive disclosure)
+>   → agent-skill-builder (description trigger, progressive disclosure)
 
 ---
 
@@ -48,7 +48,7 @@ progressive disclosure or load.
 
 1. **Frontmatter.** `name` (kebab-case, see `PLAS.Naming`) and `description`
    stating WHAT the skill does, WHEN to use it, and key dependencies
-   (`create-agent-skill` description trigger). The `description` must be
+   (`agent-skill-builder` description trigger). The `description` must be
    **YAML-safe**: use a block scalar (`|`/`>`) or quotes whenever the text
    contains a `:` followed by a space or other significant YAML characters, or
    the whole frontmatter fails to parse. A **quantitative** claim in
@@ -80,12 +80,13 @@ progressive disclosure or load.
 5. **Single-surface note.** State that `references/` is canonical and no monolith
    exists (`PLAS.SkillLayout`).
 6. **Lookup rules.** Two cheap directives that bound expensive reads, stated in
-   `SKILL.md`:
-   - **Index-first ("no"):** before looking for a pattern, check `INDEX.md`; an
-     id absent from the index means the pattern does not exist — answer "no", do
-     not open files in search of it.
-   - **Read-once:** a file once read is not reopened; refer to what was already
-     read.
+   `SKILL.md` — write them as imperatives (what to do / what not to do), never as
+   passive descriptions of state (`PLAS.PatternBody:4` item 10):
+   - **Index-first ("no"):** before looking for a pattern, check `INDEX.md`; if an
+     id is absent from the index, the pattern does not exist — answer "no"; do not
+     open files in search of it.
+   - **Read-once:** do not reopen a file you have already read — reuse its
+     already-read content from your context.
 
 ### PLAS.Dispatcher:5 - Archetypal Grounding
 
@@ -117,7 +118,7 @@ it states an effect without a measurement or its text class.
 | CC-DS.8 | A quantitative claim in `description` is measured and qualified (text class/corpus + source), or stated qualitatively; an unqualified figure is not used. |
 | CC-DS.9 | A lexicon block in `SKILL.md` (when present) is terms-only, failure-first, size-capped, and carries a move-out trigger; it is `context`, not subject knowledge. |
 | CC-DS.10 | `SKILL.md` states the index-first rule: before looking for a pattern, check `INDEX.md`; an id absent from the index means the pattern does not exist — answer "no", do not open files. |
-| CC-DS.11 | `SKILL.md` states the read-once rule: a file once read is not reopened; refer to what was already read. |
+| CC-DS.11 | `SKILL.md` states the read-once rule as an imperative: do not reopen a file you have already read — reuse its already-read content from your context. |
 
 ### PLAS.Dispatcher:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -144,7 +145,7 @@ navigation rule breaks for multi-use-case skills. The lookup rules (index-first
 
 ### PLAS.Dispatcher:10 - Rationale
 
-Progressive disclosure (`create-agent-skill`) requires the dispatcher to route,
+Progressive disclosure (`agent-skill-builder`) requires the dispatcher to route,
 not teach; `E.11`/`E.11.PFP` reader-facing content is out of scope for an
 agent-only skill, so `SKILL.md` addresses the agent alone and every subject claim
 lives in the body it routes to.
@@ -153,8 +154,9 @@ lives in the body it routes to.
 
 | Source line | Adopt/adapt/reject | Locus in this card | Boundary |
 |---|---|---|---|
-| `create-agent-skill` "Description is the trigger" (WHAT + WHEN, ~300-char ceiling) | Adopt | `SKILL.md` description states WHAT + WHEN and stays YAML-safe; the routing table is the body | Reopen when the description-trigger guidance changes |
-| `create-agent-skill` progressive disclosure | Adopt | `SKILL.md` stays routing-only; bodies load on demand | Reopen when the loading model changes |
+| `agent-skill-builder` "Description is the trigger" (WHAT + WHEN, ~300-char ceiling) | Adopt | `SKILL.md` description states WHAT + WHEN and stays YAML-safe; the routing table is the body | Reopen when the description-trigger guidance changes |
+| `agent-skill-builder` progressive disclosure | Adopt | `SKILL.md` stays routing-only; bodies load on demand | Reopen when the loading model changes |
+| `skill-creator` "Prefer using the imperative form in instructions" + feedback from a crafted skill (a passive lookup rule read as a state description) | Adopt | Item 6: lookup rules are written as imperatives (do not reopen a read file; reuse its content) | Reopen when the imperative-form convention changes |
 | FPF `E.11` practical entry | Adopt | Each table row maps a situation to its card | Reopen on FPF `E.11` revision |
 
 Best-known line: description-triggered, routing-only dispatcher. Rejected rival: "SKILL.md as

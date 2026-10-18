@@ -1,26 +1,24 @@
 ---
 id: ECPF.4
 title: "Evidence Chain and ADI Reasoning Rendering"
-status: source-faithful
+status: seed
 keywords: [evidence, ADI, EPV-DAG, SCR, epistemic-debt, reasoning]
 dependencies:
   builds_on:
     - A.10
     - B.3.4
     - B.5
+    - ECPF.3
   coordinates_with: []
+  specializes:
+    - NSTD.3
 ---
 
 # ECPF.4 — Evidence Chain and ADI Reasoning Rendering
 
 > **Trigger:** When a claim must carry evidence provenance and a multi-hypothesis reasoning trace, and the output would otherwise present conclusions without showing support, alternatives, or falsifications.
 >
-> **Governing FPF patterns:**
->   → A.10 (Evidence Graph Referring — EPV-DAG, SCR/RSCR, verifiedBy/validatedBy)
->   → B.3.4 (Evidence Decay and Epistemic Debt — ED calculation, Refresh/Deprecate/Waive)
->   → B.5 (Canonical Reasoning Cycle — ADI)
 > **Type:** DPF pattern body
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `EvidenceAndReasoningRendering@Context`, the act of rendering EPV-DAG evidence provenance and ADI multi-hypothesis reasoning in compact episteme output.
@@ -218,11 +216,6 @@ Evidence and reasoning rendering are the most trust-sensitive episteme notation 
 
 ### ECPF.4:12 - Relations
 
-- **Specializes:** `NSTD.3` (Source Mechanism, Event Model, and Coherence) — ECPF.4 adds evidence and reasoning chain rendering.
-- **Uses:** `A.10` (Evidence Graph Referring) — for EPV-DAG, SCR/RSCR, verifiedBy/validatedBy.
-- **Uses:** `B.3.4` (Evidence Decay and Epistemic Debt) — for ED calculation and Refresh/Deprecate/Waive.
-- **Uses:** `B.5` (Canonical Reasoning Cycle) — for ADI cycle structure.
-- **Follows:** `ECPF.3` — trust metrics reference evidence chains.
-- **Precedes:** `ECPF.6` — evidence completeness is an evaluation dimension.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.4:End

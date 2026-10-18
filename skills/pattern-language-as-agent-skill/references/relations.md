@@ -22,7 +22,7 @@
 
 - Governing method: FPF `E.4.DPF` (+ `E.4.PFAD`, `E.4.PFR`, `E.8`, `E.4.DPF.DA`),
   available as the `fpf-core` skill.
-- Carrier mechanics: `create-agent-skill` (a skill dependency, not an FPF pattern).
+- Carrier mechanics: `agent-skill-builder` (a skill dependency, not an FPF pattern).
 - A self-sufficient DPF (`PLAS.SelfSufficient`) carries no FPF edges by design.
 
 ## Dependency graph

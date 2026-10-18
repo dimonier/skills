@@ -37,7 +37,8 @@ Solution:
   IDAllocation:
     new IDs (DEC/TRK) only via python project-vault/scripts/vault.py next-id (or next-id TRK)
     monotonic, not reused; closing does not free the number
-    integrity via python project-vault/scripts/vault.py check (no duplicates, no ID desync)
+    an id may carry a slug suffix (DEC-0001-slug); next-id reads the number before the slug (no collision)
+    integrity via python project-vault/scripts/vault.py check (no duplicates, no ID desync, no id without a number)
   CLI:
     python project-vault/scripts/vault.py <command> [--path <abs-path-to-project-vault>]
     --path required when invoked not from the repository root
@@ -51,7 +52,7 @@ Checks:
   IDs issued only via vault.py next-id; monotonic, not reused
   discovery reachable via grep / SocratiCode / ls
   closed entities stay in place with a status, without an archive/ mirror
-  vault.py check passes (no duplicates, no ID desync)
+  vault.py check passes (no duplicates, no ID desync, no id without a number)
 
 Antipatterns:
   manual _index.md in an entity directory → remove; discovery via grep/SocratiCode

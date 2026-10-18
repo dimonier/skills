@@ -1,26 +1,24 @@
 ---
 id: ECPF.3
 title: "Aggregation and Trust Metric Rendering"
-status: source-faithful
+status: seed
 keywords: [aggregation, Gamma, Quintet, F-G-R-CL, trust, assurance]
 dependencies:
   builds_on:
     - B.1
     - B.3
     - C.2.3
+    - ECPF.2
   coordinates_with: []
+  specializes:
+    - NSTD.3
 ---
 
 # ECPF.3 — Aggregation and Trust Metric Rendering
 
 > **Trigger:** When rendering a composite system description or a trust/confidence claim that must carry explicit aggregation operators, invariants, and quantified trust metrics instead of unqualified adjectives.
 >
-> **Governing FPF patterns:**
->   → B.1 (Universal Algebra of Aggregation — Gamma operators and Quintet invariants)
->   → B.3 (Trust and Assurance Calculus — F-G-R-CL characteristics and Phi(CL) penalty)
->   → C.2.3 (Unified Formality Characteristic F)
 > **Type:** DPF pattern body
-> **Status:** source-faithful
 > **Normativity:** Normative
 
 > **Primary EntityOfConcern:** `AggregationAndTrustRendering@Context`, the act of rendering Γ aggregation results and F-G-R-CL trust tuples in compact episteme output.
@@ -226,11 +224,6 @@ Aggregation and trust rendering are the two most precision-sensitive episteme no
 
 ### ECPF.3:12 - Relations
 
-- **Specializes:** `NSTD.3` (Source Mechanism, Event Model, and Coherence) — ECPF.3 adds aggregation and trust metric rendering.
-- **Uses:** `B.1` (Universal Algebra of Aggregation) — for Γ operator and Quintet invariants.
-- **Uses:** `B.3` (Trust and Assurance Calculus) — for F-G-R-CL characteristics and formulas.
-- **Uses:** `C.2.3` (Unified Formality Characteristic F) — for F scale.
-- **Follows:** `ECPF.2` — slots must be typed before aggregation is applied.
-- **Precedes:** `ECPF.4` — trust metrics reference evidence chains.
+Dependency edges (FPF `builds_on`/`coordinates_with`, intra-DPF edges on `ECPF.*`, and `specializes` on the Narrativization DPF) are authored once in this card's frontmatter and generated into the graph section of `references/relations.md`.
 
 ### ECPF.3:End

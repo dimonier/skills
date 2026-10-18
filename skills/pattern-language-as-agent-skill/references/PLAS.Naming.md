@@ -16,7 +16,7 @@ dependencies:
 
 > **Trigger:** When naming a new DPF-skill or assigning PatternIDs before public references accumulate.
 > **Skill dependencies:**
->   → create-agent-skill (skill naming)
+>   → agent-skill-builder (skill naming)
 
 ---
 
@@ -47,7 +47,7 @@ skipped or filled in after the fact.
 1. **Skill name.** Recover the governed value first, then run a candidate
    comparison (≥2 head families, each rejected candidate with its own rationale)
    exactly as `F.18:4` prescribes, and record it *before* the choice — never after
-   the fact. Follow `create-agent-skill`: kebab-case, atomic, WHAT+WHEN in the
+   the fact. Follow `agent-skill-builder`: kebab-case, atomic, WHAT+WHEN in the
    `description`.
 2. **Plain label.** Use `<Name>` as the human-facing folder/AGENTS wording.
 3. **DPF code + local locator.** Declare a short stable DPF code and a local
@@ -112,7 +112,7 @@ while publication order changes, so a PatternID is an address, not a position.
 |---|---|---|---|
 | FPF `F.18` local-first naming | Adopt | Skill name = local name; PatternID = stable address, not position | Reopen on `F.18` revision |
 | FPF `F.14` anti-explosion | Adopt | No proliferation of alias IDs; one ID per pattern | Reopen on `F.14` revision |
-| `create-agent-skill` atomic naming (kebab-case, WHAT+WHEN) | Adopt | Applied to the skill name; the `PLAS.*` PatternID prefix is local | Reopen when skill-naming guidance changes |
+| `agent-skill-builder` atomic naming (kebab-case, WHAT+WHEN) | Adopt | Applied to the skill name; the `PLAS.*` PatternID prefix is local | Reopen when skill-naming guidance changes |
 
 Best-known line: local-first naming. Rejected rival: tech-cryptonym / acronym head (e.g.
 `dpf-as-skill`) — dropped in favor of a Plain head.

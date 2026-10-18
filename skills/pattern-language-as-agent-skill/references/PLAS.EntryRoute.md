@@ -126,7 +126,7 @@ the skill because decision state is maintainer evidence, not pattern content
 |---|---|---|---|
 | FPF `E.4.DPF:4` cold-reader route | Adopt | Five outcomes and the "singleton = seed, not edition" test gate the skill-carrier entry | Reopen on FPF `E.4.DPF` revision |
 | FPF `E.4.PFAD` outcome selection | Adopt | The decision record stays outside `SKILL.md` (maintainer evidence) | Reopen on `E.4.PFAD` revision |
-| `create-agent-skill` "When to (not) create a skill" | Adapt | Its triggers narrow to "is a DPF/LPF-as-skill the right outcome"; "no skill for a one-off" maps to "no DPF for a one-off" | Reopen when the skill-trigger guidance changes |
+| `agent-skill-builder` "When to (not) create a skill" | Adapt | Its triggers narrow to "is a DPF/LPF-as-skill the right outcome"; "no skill for a one-off" maps to "no DPF for a one-off" | Reopen when the skill-trigger guidance changes |
 
 Best-known line: FPF's cold-reader route. Rejected rival: "author a monolith first, derive the
 skill later" (fork/drift) — dropped in favor of the single-surface decision.

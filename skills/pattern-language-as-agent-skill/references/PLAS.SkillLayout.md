@@ -21,7 +21,7 @@ dependencies:
 
 > **Trigger:** When scaffolding a new DPF-skill directory, reorganizing an existing one, or deciding whether the skill is the single source of truth versus a projection of a separate document.
 > **Skill dependencies:**
->   → create-agent-skill (skill anatomy)
+>   → agent-skill-builder (skill anatomy)
 
 ---
 
@@ -118,7 +118,7 @@ generated.
 7. **Keep authoring residue out.** DRR text, decision notes, and quality proofs are
    maintainer evidence, not skill content (`E.4.DPF:4` step 11); store them outside
    the skill. A `CHANGELOG.md` is **not** authoring residue — it is version history
-   and is allowed inside by `create-agent-skill` — but a DPF-skill does **not
+   and is allowed inside by `agent-skill-builder` — but a DPF-skill does **not
    require** one: version history lives in the project vault (WRK/DEC/digest) and
    the repo's git history.
 8. **`evals/` is dev-only.** Test fixtures and `evals/evals.json` (per
@@ -167,9 +167,11 @@ generated.
     self-reproduction kit — and it is added only when there is a real init task, not
     for completeness (`E.4.DPF:4`).
 12. **Deployment boundary (repo carrier vs installed copy).** The repo's skill
-    directory — authored at `<project>/skill/<skill-name>/` (the authoring carrier) —
-    is the single *editable* surface; authoring writes only there, never into the
-    runtime install directory. The user-level skills directory (`~/.agents/skills/`,
+    directory — authored at `<project>/skills/<skill-name>/` (the **full** carrier) or
+    `<project>/skills-compact/<skill-name>/` (a **compacted runtime projection**,
+    `PLAS.CompactedProjection`) — is the single *editable* surface; authoring writes
+    only there, never into the runtime install directory. The user-level skills
+    directory (`~/.agents/skills/`,
     or the platform's equivalent) is a *read-only* deployment projection: the
     authoring agent may read it for reference but must never create, edit, or delete
     anything there. Syncing the repo carrier into the user-level directory is an
@@ -258,7 +260,7 @@ editable source.
 
 ### PLAS.SkillLayout:10 - Rationale
 
-The split mirrors `create-agent-skill` anatomy (`SKILL.md` + `references/`), with
+The split mirrors `agent-skill-builder` anatomy (`SKILL.md` + `references/`), with
 `assets/`/`scripts/`/`templates/` optional so no second source or monolith sneaks
 back in. FPF keeps edition and carrier distinct (`E.4.DPF`, `C.33`, `C.2.1`): a
 skill-pack is an access-facing carrier that must return to an authoritative
@@ -271,8 +273,8 @@ framework more mature.
 
 | Source line | Adopt/adapt/reject | Locus in this card | Boundary |
 |---|---|---|---|
-| `create-agent-skill` "Anatomy of a Skill" (`SKILL.md` + `references/` + `scripts/` + `templates/` + `assets/`) | Adopt | Becomes the canonical directory tree; `assets/` is resource-only | Reopen when skill-anatomy guidance changes |
-| `create-agent-skill` progressive disclosure (metadata → body → resources) | Adopt | `SKILL.md` routing-only; bodies load on demand from `references/` | Reopen when the loading model changes |
+| `agent-skill-builder` "Anatomy of a Skill" (`SKILL.md` + `references/` + `scripts/` + `templates/` + `assets/`) | Adopt | Becomes the canonical directory tree; `assets/` is resource-only | Reopen when skill-anatomy guidance changes |
+| `agent-skill-builder` progressive disclosure (metadata → body → resources) | Adopt | `SKILL.md` routing-only; bodies load on demand from `references/` | Reopen when the loading model changes |
 | FPF `E.4.DPF`/`C.33` edition-carrier separation | Adopt | Skill directory = access-facing carrier; edition = `C.2.1` episteme in `references/` | Reopen on FPF `E.4.DPF`/`C.33` revision |
 | Feedback from a crafted skill: run (a second normative document made «единственный внешний источник» false, and the directive was paraphrased into `relations.md`) | Adopt | Item 2 brief identifying citation + count-neutral "External sources" surface; `CC-SL.15`; two anti-pattern rows | Reopen when the source surface becomes consumer-reading-obligatory or the citation home moves |
 
