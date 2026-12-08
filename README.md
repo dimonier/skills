@@ -1,320 +1,204 @@
 # Custom Agent Skills Collection
 
-Custom skills for AI agents that provide specialized domain knowledge and structured methodologies.
-
-## How to Use
-
-These skills are designed to be automatically used by an **AI agent** when a user asks for help with a task covered by one of the skills.
-
-### Installation
-
-1. Clone or download `skills` folder and its contents. Optionally also grab `skills-compact/` — compact (minified) variants of some skills for token-economical use.
-2. Add skills from the `skills` folder (or, for a compact skill, from `skills-compact/` instead)
-   - globally to `~/.agents/skills`
-   - or to your IDE / CLI Code tool:
-     - Cursor: `~/.cursor/skills`
-     - Cloude Code: `~/.claude/skills/`
-     - Other IDE or AI agent: check documentation on where skills are located
-   - or to a specific project:
-     - `<project dir>/.agents/skills`
-3. [Re}start an AI-agent to use the skill during task execution.
-
-### Usage
-
-**Example workflow — Business Analysis:**
-- User: "We're kicking off a payments feature — help me pin down stakeholders and requirements"
-- AI: Loads `dpf-business-analysis/SKILL.md` from `skills` and applies its requirements lifecycle patterns
-- AI identifies stakeholders, elicits and specifies requirements, surfaces ambiguities, and builds a traceable, prioritized baseline
-
-**Example workflow — Crafting a skill:**
-- User: "I keep pasting the same release-checklist instructions to my agent — turn that into a skill"
-- AI: Loads `agent-skill-builder/SKILL.md` from `skills` and applies its authoring patterns
-- AI checks that a skill is the right layer (vs `AGENTS.md`/MCP), designs the trigger `description`, progressive disclosure, and produces a validated `SKILL.md` + `references/`
-
-The skills transform the AI into a specialized assistant that follows proven methodologies rather than ad-hoc responses.
+Skills for AI agents in the [Agent Skills specification](https://agentskills.io/specification) format. Each top-level folder is one self-contained skill: a `SKILL.md` with metadata and routing instructions, plus optional reference cards, scripts and templates that the agent loads only when a task calls for them.
 
 ## Table of Contents
 
-- [Custom Agent Skills Collection](#custom-agent-skills-collection)
-  - [How to Use](#how-to-use)
-    - [Installation](#installation)
-    - [Usage](#usage)
-  - [Table of Contents](#table-of-contents)
-  - [Frameworks \& Methodologies](#frameworks--methodologies)
-    - [🧠 First Principles Framework (FPF Core)](#-first-principles-framework-fpf-core)
-    - [🔬 Episteme Compaction](#-episteme-compaction)
-    - [📖 Pattern Language as Agent Skill (PLAS)](#-pattern-language-as-agent-skill-plas)
-    - [🏗️ Layered Framework Workspace Architecture](#️-layered-framework-workspace-architecture)
-  - [Business Analysis \& Requirements Engineering](#business-analysis--requirements-engineering)
-    - [📋 Business Analysis \& Requirements Engineering](#-business-analysis--requirements-engineering)
-  - [Text Analysis \& Writing](#text-analysis--writing)
-    - [🔍 Reverse-Engineering Texts](#-reverse-engineering-texts)
-  - [Document Processing](#document-processing)
-    - [📄 PDF to Markdown (pdf2md)](#-pdf-to-markdown-pdf2md)
-  - [Development Tools](#development-tools)
-    - [🔄 FPF Sync](#-fpf-sync)
-    - [🔧 Agent Skill Builder](#-agent-skill-builder)
-  - [Project Management](#project-management)
-    - [🗂️ Project Vault](#️-project-vault)
-  - [Compact Skills](#compact-skills)
-    - [🗜️ Business Analysis & Requirements Engineering (compacted)](#️-business-analysis--requirements-engineering-compacted)
-    - [🗜️ Project Vault (compacted)](#️-project-vault-compacted)
-    - [🗜️ Episteme Compaction (compacted)](#️-episteme-compaction-compacted)
-    - [🗜️ Pattern Language as Agent Skill (compacted)](#️-pattern-language-as-agent-skill-compacted)
-  - [Space Planning \& Organization](#space-planning--organization)
-    - [🚿 Bathroom Planner](#-bathroom-planner)
-    - [🧥 Wardrobe Planner](#-wardrobe-planner)
+- [How to Use](#how-to-use)
+  - [Installation](#installation)
+  - [Example workflows](#example-workflows)
+- [Project Management](#project-management)
+  - [Project Vault](#project-vault)
+- [Skill & Framework Authoring](#skill--framework-authoring)
+  - [Agent Skill Builder](#agent-skill-builder)
+  - [Pattern Language as Agent Skill](#pattern-language-as-agent-skill)
+- [Requirements Engineering](#requirements-engineering)
+  - [Business Analysis](#business-analysis)
+- [Reasoning, Writing & Compaction](#reasoning-writing--compaction)
+  - [Agent Clarity](#agent-clarity)
+  - [Episteme Compaction](#episteme-compaction)
+  - [Reverse-Engineering Texts](#reverse-engineering-texts)
+- [Document Processing](#document-processing)
+  - [PDF to Markdown](#pdf-to-markdown-pdf2md)
+- [Note: FPF Library skills](#note-fpf-library-skills)
+- [License and attribution](#license-and-attribution)
 
+## How to Use
 
-## Frameworks & Methodologies
+The agent picks a skill up automatically when a request matches its `description`. There is nothing to import or configure per task.
 
-Structured reasoning frameworks and domain-specific methodologies for systematic problem-solving.
+### Installation
 
-### 🧠 First Principles Framework (FPF Core)
+1. Clone or download this repository.
+2. Copy the skill folder(s) you need into a skills directory:
+   - globally to `~/.agents/skills/`
+   - or to your tool:
+     - Claude Code: `~/.claude/skills/`
+     - Cursor: `~/.cursor/skills/`
+     - other IDE / agent: check its documentation for the skills location
+   - or to a specific project: `<project dir>/.agents/skills/`
+3. Keep the folder intact so that the path is `<skills dir>/<skill name>/SKILL.md`.
+4. Restart the agent so it re-reads the skill list.
 
-Root framework and pattern library providing auditable thinking, evidence chains, and systematic problem-solving patterns. Serves as the governing foundation for all DPF and LPF skills. Patterns are loaded individually via a fast index — never the full spec: pattern reference files + `INDEX.md` from `references/`, plus orienting context sections in `context/`.
+Some skills are derived from the First Principles Framework and declare **Depends on:** `fpf-core`. For those, also install `fpf-core` from the [FPF Library skills repository](https://github.com/dimonier/fpf-library-skills) — see the [note at the end](#note-fpf-library-skills).
+
+### Example workflows
+
+**Requirements engineering**
+- User: "We're kicking off a payments feature — help me pin down stakeholders and requirements"
+- AI loads `business-analysis/SKILL.md`, picks the stakeholder card, then follows the requirements lifecycle: elicitation → problem-vs-solution → specification → prioritization / validation / traceability, with change management closing the loop.
+
+**Crafting a skill**
+- User: "I keep pasting the same release-checklist instructions to my agent — turn that into a skill"
+- AI loads `agent-skill-builder/SKILL.md`, checks that a skill is the right layer (vs `AGENTS.md` / MCP / memory), designs the trigger `description`, and produces a validated `SKILL.md` + `references/`.
+
+**Tightening agent output**
+- User: "This status update is bloated and ambiguous — make it readable for the team"
+- AI loads `agent-clarity/SKILL.md` and rewrites the message: subject and predicate recovered, terms fixed, sentence and paragraph length reduced, no preamble or invented context.
+
+## Project Management
+
+### Project Vault
+
+Local Practices Framework (LPF) for keeping project state in a structured markdown vault: a single decision card carrying decisions, open questions, risks and contradictions as status-based positions (open / proposed / accepted), with working tracks as the mandatory container for productive work. Ten `PV.*` cards cover the vault schema, inbox intake, state updates from meetings and briefings, two-way binding of external research, track lifecycle, artifacts, work records, initialization, migration from an older vault, and outgoing posts. Ships with the vault scaffold (`vault.py`, `export_dec.py`, templates) that the skill copies into a project.
 
 **Use when:**
-- Guiding reasoning on engineering, research, and management tasks
-- Requiring systematic evidence-based problem-solving
-- Building structured, verifiable solutions with traceable evidence
-
-**Reference:** [GitHub Repository of the original First Principles Framework by Anatoly Levenchuk](https://github.com/ailev/FPF)
-
-**Location:** `skills/fpf-core/`
-
-### 🔬 Episteme Compaction
-
-Lossless compaction of epistemes: prose ↔ compact typed-slot notation at F4-F5 formality level (~65% median token savings, measured on the instruction-file corpus) with a source-claims vs `[bracketed]` split and reconstruction back to source. Designed for AI-agent or FPF-literate-human output where token economy and auditability matter — diagnostics, architecture decisions, code reviews, status reports, trust assessments, system compositions. This is compaction, NOT narrativization.
+- Initializing a project vault from the scaffold (`PV.Init`)
+- Processing an inbox of transcripts, PDFs, articles and research (`PV.Inbox`)
+- Updating project state after a meeting or owner briefing (`PV.StateUpdate`)
+- Binding external research to project entities (`PV.ExternalResearch`)
+- Running productive work in a track (`PV.Track`, `PV.Artifact`, `PV.WorkRecord`)
+- Sending feedback or a proposal to another system or skill (`PV.Post`)
+- Migrating an existing vault to the current schema (`PV.Migration`)
 
 **Depends on:** `fpf-core`
 
+**Location:** `project-vault/`
+
+## Skill & Framework Authoring
+
+Methods for building the skills themselves and for authoring framework-shaped skills.
+
+### Agent Skill Builder
+
+Local Practices Framework (LPF) for authoring, reviewing and evolving agent skills: whether a skill is even the right guidance layer (vs `AGENTS.md` / MCP / memory), trigger design (`description`) and its empirical optimization, progressive disclosure, skill anatomy and frontmatter, atomicity, inter-skill composition, the end-to-end evaluation loop, the weak-model quality gate, placement and portability, evolution, security and trust, and opt-in material compaction. 13 `ASB.*` pattern cards.
+
 **Use when:**
-- Writing diagnostics, ADRs, code reviews, or status reports for AI agent consumers
-- Rendering prose claims as typed slots and Γ aggregation with F-G-R-CL trust metrics
-- Composing evidence provenance / ADI reasoning blocks
-- Reconstructing prose back from a compact episteme (reverse render)
+- Creating a new skill or reviewing an existing one
+- Deciding between a skill, `AGENTS.md`, MCP and memory
+- Designing an atomic skill with progressive disclosure and a trigger that fires reliably
+- Testing whether a skill works on a weaker model before relying on it
+- Compacting a skill's materials to a minimal size (opt-in, on explicit request only)
+
+**Depends on:** `fpf-core`; carrier mechanics also draw on `skill-creator` and `episteme-compaction`
+
+**Location:** `agent-skill-builder/`
+
+### Pattern Language as Agent Skill
+
+Author and improve a Domain Principle Framework (DPF) or Local Practices Framework (LPF) directly in agent-skill form (`SKILL.md` + `references/`). The skill is the carrier: reference cards are the canonical pattern bodies, with no monolith and no separate publication form. Ten `PLAS.*` cards cover the entry route, skill layout, dispatcher, pattern body, governing cues, naming, quality and refresh, the self-sufficient variant, the compacted projection, and the prose-graph carrier. Three helper scripts support authoring: `build_relations.py`, `check_frontmatter.py`, `check_kitchen_free.py`.
+
+**Use when:**
+- Deciding whether and what to author as a DPF-skill (cold start)
+- Authoring a DPF or LPF as a skill, FPF-grounded or self-sufficient
+- Evaluating, improving or refreshing a DPF/LPF skill
+- Packaging a deliberately compacted runtime projection of a framework
+
+**Depends on:** `fpf-core`, `agent-skill-builder`, `episteme-compaction`
+
+**Location:** `pattern-language-as-agent-skill/`
+
+## Requirements Engineering
+
+### Business Analysis
+
+Covers the full requirements lifecycle — stakeholder identification, elicitation, problem-vs-solution separation, specification, prioritization, validation, traceability and change management — plus four source-of-requirements techniques: business process modeling, use case modeling, data requirements and security requirements. Delivered as 12 compacted pattern cards, each routed from the working difficulty rather than from file order.
+
+**Use when:**
+- Identifying and managing stakeholders
+- Eliciting, specifying, prioritizing, validating or tracing requirements
+- Managing requirements changes and scope creep
+- Modeling business processes or use cases
+- Defining data or security requirements
+
+**Skill id:** `dpf-business-analysis`
+
+**Depends on:** `fpf-core`
+
+**Location:** `business-analysis/`
+
+## Reasoning, Writing & Compaction
+
+Methods for producing and inspecting structured text: plain agent output, token-economical episteme notation, and reverse-engineering of existing texts.
+
+### Agent Clarity
+
+Make an agent's output to a human plain, unambiguous and short while preserving technical meaning. Five `CLR.*` cards cover plain rewriting (recovering the governing message, predicates, participants and referents), controlled language (terms, verb forms, voice, sentence length, noun clusters), minimal output, readability, and dialogue ergonomics, plus an abridged `EXD.ExplanationDesign` card for the receiving side. Rules are language-agnostic and written for English and Russian use.
+
+**Use when:**
+- Rewriting a draft answer, explanation, status update or review comment for a human reader
+- Cutting preamble, apology and noise while keeping the claim and the action
+- Fixing ambiguous terms, overlong sentences, or a missing referent
+- Deciding how much explanation a reader actually needs
+
+**Depends on:** `fpf-core`
+
+**Location:** `agent-clarity/`
+
+### Episteme Compaction
+
+Lossless compaction of epistemes: prose ↔ compact typed-slot notation at the F4–F5 formality level (~65% median token savings, measured on the instruction-file corpus), with a source-claims vs `[bracketed]` split and reconstruction back to the source. Eight `ECPF.*` cards cover the formality gate, the core typed-slot render, Γ aggregation and F-G-R-CL trust metrics, evidence provenance / ADI reasoning, strict-distinction checks, admission of a rendering, reverse render, and round-trip drift governance. This is compaction, NOT narrativization.
+
+**Use when:**
+- Writing diagnostics, ADRs, code reviews, status reports or trust assessments for agent consumers
+- Rendering prose claims as typed slots with provenance and trust metrics
+- Reconstructing prose from a compact episteme (reverse render)
 - Any context where token economy AND auditability matter
 
 **Do NOT use for:** narrativization, casual chat, teaching, non-technical audiences, creative tasks.
 
-**Location:** `skills/episteme-compaction/`
-
-**Compact variant:** `skills-compact/episteme-compaction/` (see [Compact Skills](#compact-skills)).
-
-### 📖 Pattern Language as Agent Skill (PLAS)
-
-Author and improve a Domain Principle Framework (DPF) or Local Practices Framework (LPF) directly in Agent-skill form (SKILL.md + references/). The edition carrier is the skill itself: `references/*.md` are the canonical pattern bodies — no monolith, no reader-facing publication form.
-
-**Depends on:** `fpf-core`, `agent-skill-builder`
-
-**Use when:**
-- Deciding whether and what to author as a DPF-skill (cold start)
-- Authoring a DPF or LPF as an agent skill (FPF-grounded or self-sufficient variant)
-- Evaluating, improving, refreshing a DPF or LPF as a skill
-
-**Location:** `skills/pattern-language-as-agent-skill/`
-
-**Compact variant:** `skills-compact/pattern-language-as-agent-skill/` (see [Compact Skills](#compact-skills)).
-
-### 🏗️ Layered Framework Workspace Architecture
-
-Manages the FPF/DPF/LPF workspace structure: where to place frameworks, how to organize skill carriers, dependency chains, and LPF vs Project boundaries.
-
-**Depends on:** `fpf-core`, `pattern-language-as-agent-skill`
-
-**Use when:**
-- Organizing the FPF/DPF/LPF workspace layout
-- Deciding where a new framework belongs in the ecosystem
-- Setting up skill-carrier structure for a DPF/LPF
-- Resolving LPF vs Project boundary questions
-- Packaging a DPF/LPF as a distributable skill
-
-**Location:** `skills/dpf-lfw-architecture/`
-
-## Business Analysis & Requirements Engineering
-
-Domain practical framework for structured business analysis and requirements engineering in engineering projects.
-
-### 📋 Business Analysis & Requirements Engineering
-
-Covers the full requirements lifecycle: stakeholder identification, elicitation, specification, prioritization, validation, traceability, and change management. Includes business process modeling, use case modeling, and data/security requirements.
-
 **Depends on:** `fpf-core`
 
-**Use when:**
-- Identifying and managing stakeholders
-- Eliciting, specifying, or prioritizing requirements
-- Validating or tracing requirements
-- Managing requirements changes
-- Modeling business processes or use cases
-- Defining data or security requirements
+**Location:** `episteme-compaction/`
 
-**Location:** `skills/dpf-business-analysis/`
+### Reverse-Engineering Texts
 
-## Text Analysis & Writing
-
-Skills for analyzing existing texts and extracting reusable structure, argumentation, and rhetorical patterns.
-
-### 🔍 Reverse-Engineering Texts
-
-Reverse-engineer texts into a reusable structural blueprint (reverse outlining, argument mining, copy teardown).
+Turn a finished text into a reusable `TeardownBlueprint`: reverse outlining, thesis and hook, macro-structure, argument map with evidence anchors, Ethos/Pathos/Logos mapping, and framework detection (AIDA, PAS, PASTOR, BAB). Supports immanent, transcendent and hybrid analysis modes, plus a mandatory ambiguity model when several readings are plausible, quality gates, and a strict output contract (blueprint first, human-readable report only as a derivation).
 
 **Use when:**
-- Analyzing a text's thesis, hook, and macro-structure
-- Extracting argument maps and support/evidence moves
-- Mapping rhetoric (Ethos/Pathos/Logos)
-- Converting "text → structure/blueprint" to reuse patterns in writing, specs, prompts, or marketing
+- Analyzing how a text works: thesis, hook, structure, argument moves
+- Extracting a blueprint to reuse in writing, specs, prompts or marketing
+- Comparing an internal reading with external sources
+- Handling a text whose intent or key terms are genuinely ambiguous
 
-**Location:** `skills/reverse-engineering-texts/`
+**Location:** `reverse-engineering-texts/`
 
 ## Document Processing
 
-Skills for converting and extracting content from document formats.
+### PDF to Markdown (pdf2md)
 
-### 📄 PDF to Markdown (pdf2md)
-
-Extracts PDF content into clean Markdown: text via pdfplumber + image/diagram descriptions via a local vision-language model (LM Studio, Ollama, or any OpenAI-compatible endpoint). Supports recursive batch processing, resume/retry, and custom VL prompts.
+Extract PDF content into clean Markdown: text as-is via `pdfplumber`, plus image and diagram meaning via a local vision-language model (LM Studio, Ollama, vLLM or any OpenAI-compatible endpoint). Supports recursive batch processing, resume/retry, and custom VL prompts.
 
 **Use when:**
-- Converting presentation decks (slides, diagrams) to text
-- Extracting conference talks, workshops, or technical reports from PDF
+- Converting presentation decks, slides and diagrams to text
+- Extracting conference talks, workshops or technical reports from PDF
 - Transcribing PDFs where plain text extraction is garbled
-- Batch-processing directories of PDFs with automatic skip of already-processed files
+- Batch-processing a directory of PDFs with automatic skip of already-processed files
 
-**Do NOT use for:** pure-text PDFs (use pdfplumber directly), filling PDF forms (use the `pdf` skill), scanned documents without selectable text.
+**Do NOT use for:** pure-text PDFs (use `pdfplumber` directly), filling PDF forms (use the `pdf` skill), scanned documents without selectable text.
 
-**Dependencies:** `pip install pdfplumber pypdfium2 pillow requests` + local VL model (default: `qwen/qwen3-vl-8b` via LM Studio).
+**Dependencies:** `pip install pdfplumber pypdfium2 pillow requests` plus a local VL model (default: `qwen/qwen3-vl-8b` via LM Studio).
 
-**Location:** `skills/pdf2md/`
+**Location:** `pdf2md/`
 
-## Development Tools
+## Note: FPF Library skills
 
-Tools for creating and managing AI agent skills and FPF/DPF/LPF documentation.
+The FPF core and the domain frameworks it governs now live in a separate repository: **[dimonier/fpf-library-skills](https://github.com/dimonier/fpf-library-skills)**. It contains `fpf-core` (the root of the dependency chain), 40 `dpf-*` domain frameworks, and the `fpf-library-sync` maintenance tooling.
 
-### 🔄 FPF Sync
+Install that repository alongside this collection whenever a skill here declares **Depends on:** `fpf-core`. The FPF-derived skills in this repository (`agent-clarity`, `agent-skill-builder`, `business-analysis`, `episteme-compaction`, `pattern-language-as-agent-skill`, `project-vault`) are compacted runtime projections or FPF-grounded DPF/LPF carriers: they keep the method, triggers and routing, while provenance, full pattern bodies and the dependency graph stay in their canonical sources.
 
-Keeps the `fpf-core` skill in sync with the canonical FPF monolith (`FPF-Spec.md`). Self-contained tool that pulls the latest spec, decompiles it into atomic reference files, and updates the skill metadata.
+The framework itself is by Anatoly Levenchuk: [github.com/ailev/FPF](https://github.com/ailev/FPF) (CC BY 4.0).
 
-**Use when:**
-- The FPF specification has been updated (new commits upstream)
-- The `fpf-core` skill references are stale or show wrong counts
-- Running scheduled maintenance on layered framework workspace skills
+## License and attribution
 
-**Dependencies:** Python 3.10+, `git` in PATH.
-
-**Location:** `skills/fpf-sync/`
-
-### 🔧 Agent Skill Builder
-
-Local Practices Framework (LPF) for authoring, reviewing, and evolving agent skills: whether a skill is even the right guidance layer (vs `AGENTS.md` / MCP / Memory), trigger design (`description`) and its empirical optimization, progressive disclosure, skill anatomy & frontmatter, atomicity, inter-skill composition, the end-to-end evaluation loop, the weak-model quality gate, placement & portability, evolution, security & trust, and opt-in material compaction. 13 `ASB.*` patterns — routing `SKILL.md` + `references/`.
-
-**Depends on:** `fpf-core`, `skill-creator`, `episteme-compaction` (some cases)
-
-**Use when:**
-- Creating a new skill or reviewing an existing one
-- Deciding between skills vs AGENTS.md vs MCP vs Memory
-- Designing atomic, reusable skills with progressive disclosure
-- Unsure if a skill is needed at all
-- Compacting a skill's materials to a minimal size (opt-in, on explicit request)
-
-**Location:** `skills/agent-skill-builder/`
-
-## Project Management
-
-Skills for tracking project state, decisions, risks, and contradictions in a structured markdown vault.
-
-### 🗂️ Project Vault
-
-Local Practices Framework (LPF) for managing project state in a structured markdown vault: atomic cards for decisions, open questions, risks, contradictions, operational tracks, and work records. Governs working tracks as the mandatory container for all productive activity (research, analysis, synthesis). Routing `SKILL.md` + 10 `PV.*` patterns covering vault init, inbox/outbox processing, state updates, external research binding, track-bound work, and report generation.
-
-**Depends on:** `fpf-core`
-
-**Use when:**
-- Initializing a project vault from scaffold (`PV.Init`)
-- Processing the inbox (transcripts, PDFs, articles, research) into atomic decision/question/risk/contradiction cards (`PV.Inbox`)
-- Updating project state from dialogue briefings or meeting transcripts (owner chat updates) (`PV.StateUpdate`)
-- Processing external research with two-way binding to project entities (`PV.ExternalResearch`)
-- Managing track-bound productive work (track lifecycle, artifacts, work records) (`PV.Track`, `PV.Artifact`, `PV.WorkRecord`)
-- Generating reports and next-meeting agendas from open questions, blockers, and contradictions (`PV.Report`)
-- Sending outgoing feedback or proposals to another system or skill (`PV.Outbox`)
-- Reconciling new information against the open question registry and archiving closed entities
-
-**Location:** `skills/project-vault/`
-
-**Compact variant:** `skills-compact/project-vault/` (see [Compact Skills](#compact-skills)).
-
-## Compact Skills
-
-Compact (minified) runtime projections of some skills — smaller, token-economical variants for agents that need the method without the full provenance, derivation, and readiness metadata. A compact skill keeps only the runtime allow-list (method + trigger + routing); its `references/*.md` bodies are `episteme` blocks with no per-card frontmatter, and it names its canonical source. The full `skills/` carrier remains the editable source of truth.
-
-### 🗜️ Business Analysis & Requirements Engineering (compacted)
-
-Compacted runtime projection of `dpf-business-analysis`: the same requirements-lifecycle patterns (stakeholder identification, elicitation, specification, prioritization, validation, traceability, change management) plus business-process / use-case / data / security modeling as 12 episteme-block patterns with an FPF grounding slot per card. Readiness (collective): `source-faithful`.
-
-**Depends on:** `fpf-core`
-
-**Canonical source:** `skills/dpf-business-analysis/` (the full, editable DPF carrier).
-
-**Location:** `skills-compact/business-analysis/`
-
-### 🗜️ Project Vault (compacted)
-
-Compacted runtime projection of `project-vault`: the same vault schema, inbox → state-update → external-research → track/work-record lifecycle, and outbox as 10 episteme-block patterns, plus the unchanged vault scaffold. Readiness (collective): `source-faithful`.
-
-**Depends on:** `fpf-core`
-
-**Canonical source:** `skills/project-vault/` (the full, editable LPF carrier).
-
-**Location:** `skills-compact/project-vault/`
-
-### 🗜️ Episteme Compaction (compacted)
-
-Compacted runtime projection of `episteme-compaction`: the same typed-slot rendering pipeline (formality gate → core render → aggregation/trust → evidence/reasoning → distinction compliance → admission), reverse render, and round-trip governance as 8 episteme-block `ECPF.*` patterns. No `INDEX.md`, `relations.md`, graph generator, or evals are shipped — the dependency graph and provenance live in the canonical source. Readiness (collective): `source-faithful`.
-
-**Depends on:** `fpf-core`
-
-**Canonical source:** `skills/episteme-compaction/` (the full, editable carrier).
-
-**Location:** `skills-compact/episteme-compaction/`
-
-### 🗜️ Pattern Language as Agent Skill (compacted)
-
-Compacted runtime projection of `pattern-language-as-agent-skill`: the same DPF/LPF-as-skill authoring patterns — entry route, skill layout, dispatcher, pattern body, governing cues, naming, quality & refresh, self-sufficient variant, and the compacted-projection pattern itself — as episteme-block `PLAS.*` patterns plus a routing `INDEX.md`. Readiness (collective): `source-faithful`.
-
-**Depends on:** `fpf-core`, `agent-skill-builder`, `episteme-compaction`
-
-**Canonical source:** `skills/pattern-language-as-agent-skill/` (the full, editable LPF carrier).
-
-**Location:** `skills-compact/pattern-language-as-agent-skill/`
-
-## Space Planning & Organization
-
-Skills for optimizing physical spaces and organizing belongings with systematic methodologies.
-
-### 🚿 Bathroom Planner
-
-Structured 10-stage methodology for planning bathroom layouts with focus on ergonomics, functionality, and safety.
-
-**Use when:**
-- Planning bathroom furniture placement
-- Optimizing bathroom space
-- Arranging bathroom fixtures (toilet, sink, bathtub, washing machine)
-- Solving bathroom layout challenges
-
-**Applicable to:** Large bathrooms (10+ square meters) with flexible plumbing.
-
-**Location:** `skills/bathroom-planner/`
-
-### 🧥 Wardrobe Planner
-
-Structured 7-stage methodology for planning wardrobe/closet organization based on First Principles Framework.
-
-**Use when:**
-- Organizing closet space
-- Planning wardrobe storage
-- Arranging clothing and accessories
-- Optimizing closet layout
-- Solving wardrobe organization challenges
-
-**Location:** `skills/wardrobe-planner/`
+This repository is released under the [MIT License](LICENSE) (© Dmitry Ulanov). Where FPF Library material is quoted or abridged, the upstream attribution applies: framework text © Anatoly Levenchuk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material quoted inside a framework text remains with its own rights holders.
