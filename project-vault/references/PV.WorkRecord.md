@@ -25,7 +25,7 @@ Solution:
     body: 1–3 paragraphs about the work done, not duplicating the output artifact
     run the method-feedback pass at closure (W.4) before finalizing; on a substantive signal → write to post/, otherwise omit the section
     add a "Completed moves" line: [[WRK-YYYY-MM-DD-hhmmss]] — FPF-pattern: the gist
-    regenerate indexes after the WRK: python scripts/vault.py all (updates work/_index.md and tracks/_index.md); never edit these by hand
+    regenerate indexes after the WRK with the skill CLI, command all — agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=['all', '--path', '<project-vault>']), human: python <skill>/scripts/vault.py all (updates work/_index.md and tracks/_index.md) — then the same invocation with command verify (exit 1 if an index is stale); when the work touches the vault tooling, record vault.py --version in the WRK; never edit these by hand
     if the step closes a PlanItem → remove it from "Next moves" (renumber if needed), never strike through, never [x]; partial → leave with a clarification
     new entities (DEC/TRK) → no separate index (grep/SocratiCode find them); a new track → vault.py tracks
   W3.TrackResumption:

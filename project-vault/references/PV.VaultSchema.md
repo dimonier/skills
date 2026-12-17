@@ -22,7 +22,7 @@ Solution:
       work/ — work records (WRK-YYYY-MM-DD-hhmmss.md) + auto _index.md
       artifacts/ — artifacts bound to tracks (YYYY-MM-DD-slug.md)
       sources/ — raw source materials (flat captures)
-      scripts/ — vault.py (ID + indexes + integrity check), export_dec.py
+      scripts/ — project-specific scripts only (if any); the vault CLI lives in the skill (<skill>/scripts/), not here
   Entities:
     atomic .md = YAML frontmatter (id, status, updated, sources) + Markdown body
     closed entities stay in place with a frontmatter status (no archive/ mirror)
@@ -39,11 +39,16 @@ Solution:
     monotonic, not reused; closing does not free the number
     a slug suffix is allowed (DEC-0001-slug); the number is read before the slug (no collision)
     the number is taken only from the actual directory file list at creation time — never from memory, _index.md, or a past pass
-    where the CLI is available, python project-vault/scripts/vault.py next-id (or next-id TRK) does the same mechanically and is preferred — a convenience, not an obligation
-    integrity via python project-vault/scripts/vault.py check (no duplicates, no ID desync, no id without a number)
+    where the CLI is available, python <skill>/scripts/vault.py next-id (or next-id TRK; agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=[...])) does the same mechanically and is preferred — a convenience, not an obligation
+    integrity via the same script, command check (no duplicates, no ID desync, no id without a number)
   CLI:
-    python project-vault/scripts/vault.py <command> [--path <abs-path-to-project-vault>]
-    --path required when invoked not from the repository root
+    one copy, in the skill: <skill>/scripts/vault.py (with export_dec.py, build_relations.py, check_frontmatter.py); not copied into the vault — project-vault/scripts/ holds only project-specific scripts, if any
+    human: python <skill>/scripts/vault.py <command> [--path <path-to-project-vault>]
+    agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=[...])
+    without --path: ./project-vault under the current directory, or the current directory itself when it holds work/ or tracks/; from any other working directory pass --path
+    commands: work/tracks/all regenerate indexes; next-id [TYPE]; check (duplicate/mismatched IDs = errors, card-body references = warn-only); verify (on-disk indexes vs regenerated, ignoring the informational updated: line, exit 1 on any other drift); --version prints SCRIPT_VERSION
+    generated index header carries updated: "<date>", generator: vault.py <SCRIPT_VERSION>, generated: true
+    unparsed frontmatter → warning, never a silent fallback; --strict → exit 1; input read as UTF-8 with optional BOM (a BOM does not hide the frontmatter)
 
 Stop:
   every entity kind has a home; discovery, ID, and integrity questions are answerable without hand-maintained indexes

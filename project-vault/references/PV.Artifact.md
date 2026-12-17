@@ -29,7 +29,7 @@ Solution:
   AR4.RecordingTheWork:
     immediately after writing — create a WRK (PV.WorkRecord)
     plan_item_ref → the item from "Next moves" (AR.1); a retrospective artifact omits plan_item_ref and notes the retrospective binding in the WRK body; output_refs → the created artifact
-    update the track's "Completed moves"; then python scripts/vault.py work
+    update the track's "Completed moves"; then python <skill>/scripts/vault.py work
     if the artifact closes a PlanItem → remove it from "Next moves" (the WRK in "Completed moves" records it); never strike through ~~...~~, never [x]; partial → leave with a clarification
 
 Stop:
