@@ -27,7 +27,7 @@ description: >-
 | Record a substantive step (WRK) | `references/PV.WorkRecord.md` |
 | Initialize a new vault (scaffold copy, inbox + post channels) | `references/PV.Init.md` |
 | Migrate an old vault (retire legacy kinds / directories into DEC card + artifacts) | `references/PV.Migration.md` |
-| Send outgoing feedback / a proposal to another system or skill | `references/PV.Post.md` |
+| Send outgoing feedback / a proposal to another project (its declared `project_id` — the value of the `project_id: <kebab-id>` line of the root `AGENTS.md`; no fallback — no line means no address in the channel, see `PV.Post`) | `references/PV.Post.md` |
 
 ## Navigation rule
 
@@ -41,7 +41,7 @@ Several usage scenarios — enter per use-case (there is no single linear chain)
   artifacts via `PV.Artifact`.
 - **Initialize a vault** → `PV.Init`.
 - **Migrate an old vault** → `PV.Migration`.
-- **Send feedback to another system/skill** → `PV.Post`; the recipient processes
+- **Send feedback to another project** → `PV.Post`; the recipient processes
   it as a normal `PV.Inbox` arrival.
 
 ## Lookup rules

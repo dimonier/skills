@@ -152,6 +152,16 @@ what the reading agent uses to apply the method: (a) the method/procedure itself
 This removal is the cheapest saving and is *not* replaced by notation — the two
 **stack**.
 
+**`description` is copied, never authored (carrier-identity rule).** The compacted
+carrier's `description` carries the canonical `description` text unchanged: compaction
+renders the body, not the trigger, and does not produce a second `description`. The
+canonical carrier is its sole owner. A divergence between the carriers is a
+**compaction defect**: repair the compact projection to match the canonical
+`description`, never the reverse. A deliberate change to `description` (for example,
+removing derivative notes under the delete-list above) is authored in the canonical
+carrier; the compacted carrier then copies it. This rule fixes identity only, not the
+form or the wording of `description` (`ASB.TriggerDesign`).
+
 **Move 2 — render the remainder as `episteme` blocks (hybrid F3).**
 3. **Decide formality** (`ECPF.1`). Target: present the skill materials **as
    `episteme` blocks**. Because a skill is instructional, use **F3 hybrid** —
@@ -245,6 +255,7 @@ ships no validator; a carrier may add one).
 | CC-CP.7 | Token-savings figures are cited only for the measured text class (not generalized from a different corpus). |
 | CC-CP.8 | The owner is informed of the accepted trade-offs (restricted readership, lost normative force, limited saving, dependency) — not only of the saving. |
 | CC-CP.9 | Move 1 leaves only the runtime allow-list (method + entry/trigger + router); production/derivation meta-description, provenance/readiness metadata, and **all** card frontmatter (plus the `:12 Relations` section) are removed from the compacted form (the canonical PLAS carrier retains them). |
+| CC-CP.10 | The compacted carrier's `description` carries the canonical `description` text unchanged (the canonical carrier is its single owner; compaction does not produce a second `description`). On divergence the compact projection is repaired, never the canonical `description`. |
 
 ### ASB.Compaction:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -261,6 +272,7 @@ ships no validator; a carrier may add one).
 | Generalizing a measured % to "skills in general" | Cite the figure only for its measured text class. |
 | Production/provenance/frontmatter content left in the compacted skill | Apply the Move-1 delete-list; remove it from the runtime projection. |
 | Maintainer data deleted from the canonical source too | Remove only from the compacted projection; keep the canonical PLAS carrier (later refinement depends on it). |
+| Re-authoring `description` in the compacted carrier (a second, reworded trigger) | Copy the canonical `description` unchanged; repair a divergence on the compact projection, not on the canonical `description`. |
 | Restating `ECPF.2`'s rules in this skill | Reference `ECPF.2`; duplication is harmful (`CC-CP.4`). |
 
 ### ASB.Compaction:9 - Consequences
@@ -300,6 +312,7 @@ split discipline still is.
 | Owner clarification (2026-09-11): maintainer data is legitimate in a PLAS DPF/LPF and is dropped only in the compacted form; claim values always English per `ECPF.2` | Adopt | Move-1 delete-list scope (runtime projection vs canonical source); Move-2 language reference (`CC-ECPF2.8`), no ECPF duplication | Reopen if the compaction/PLAS boundary or `ECPF.2` changes |
 | Incoming proposal (2026-09-13, from `FPF` applying this pattern to `dpf-systems-engineering`) | Adopt | Move-1 "allow-list, not router-duplication" clause; `CC-CP.3` `sourceClaims`-only case; `:5` reference to the sanctioned PLAS procedural template; validator reframed (none shipped — carrier-optional) | Reopen if the compaction/PLAS boundary or a validator edition changes |
 | Incoming proposal (2026-09-14, from `pattern-language-as-agent-skill`) | Adopt | Move-1 wording (per-card frontmatter removed by the allow-list, entirely); coordination with `PLAS.CompactedProjection` (`:12`) | Reopen if the compaction/PLAS boundary changes |
+| Owner decision (2026-12-17): `description` is identical in the canonical and the compacted carrier; compaction does not produce a second `description` | Adopt | `:4` carrier-identity rule; `CC-CP.10`; `:8` anti-pattern | Reopen if a class of skills needs its own trigger vocabulary in the compact projection |
 
 Best-known line: delete first, then compress the remainder — **and only on owner
 consent**. Rejected rivals: "compress a whole instructional skill as notation"

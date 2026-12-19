@@ -1,55 +1,67 @@
 # PV.ExternalResearch - External research: two-way binding of reference material to entities
 
-> **Trigger:** When a material is neither a meeting transcript nor dialog news — an independent study (Knowy), a narrativization, an article, a talk, a tutorial — and it must be taken into account in decision-making rather than left as an orphan.
+> **Trigger:** When a material is neither a meeting transcript nor dialog news — Knowy study, narrativization, article, talk, tutorial — and must be taken into account in decision-making.
 
 ```episteme id="PV.ExternalResearch" context="ProjectVault"
 Grounding (FPF):
   builds_on: A.10, E.4.PFR, G.11
 
 UseThisWhen:
-  filing reference material so it is taken into account in decision-making: capture the source, discover affected entities, propagate signals into their files (two-way), bind the source to ≥1 reference-bearing entity
+  file reference material for decision-making: capture source, discover affected entities, propagate signals into their files (two-way), bind source to ≥1 reference-bearing entity
 
 Result:
-  the material findable from the entity at the next decision: a signal in each affected entity's file + the source in its sources/"Related entities"
+  material findable from the entity at the next decision: signal in each affected entity, source in sources/"Related entities"
 
 Solution:
   capture:
-    publication unit (article/transcript/PDF/post) → save into project-vault/sources/ by moving the file (system move/rename — byte-exact, never read-and-re-write), renaming by sense; no changes/additions; where no system command is available, carry the content over unchanged and verify by character count
-    versionable carrier (git repo/package/living docs at a stable address) → do not copy content; record: owner instruction verbatim, canonical address, branch, full commit hash, clone date, list of files examined; re-fetchable to the same state (address + commit are the traceability); copy content only if the owner explicitly requires it
-    if needed, 2–3 lines of summary (what the material is about) in the referring entity (the intake WRK / the track), never in the source copy
+    publication unit (article/transcript/PDF/post) → move file into project-vault/sources/, system move/rename, byte-exact, never read-and-re-write, rename by sense
+      no changes, no additions
+      no system command available → carry the content over unchanged, verify by character count
+    versionable carrier (git repo/package/living docs at a stable address) → no content copy, record capture:
+      owner instruction verbatim, canonical address, branch, full commit hash, clone date, list of files examined
+      re-fetchable to the same state: address + commit = traceability, stronger than a snapshot
+      copy content only if the owner explicitly requires it
+    if needed 2–3 lines of summary (what the material is about) in the referring entity (intake WRK / track), never in the source copy
   discover:
     exact: grep -l "^status: open" project-vault/decisions/, grep -l "^status: proposed" project-vault/decisions/
     semantic: SocratiCode codebase_search for relevant DEC/TRK by topic
     determine which entities accept references and are relevant
   propagate (mandatory, two-way):
-    for each affected DEC — append the signal to the body's "External signals" subsection: only the gist + a readable source name (no paths, no vault file names); the source goes into the sources: frontmatter list
-    in the body only web-URLs are allowed; a DEC cross-reference → frontmatter related_decisions (CC-SU.5)
+    each affected DEC: append signal to body "External signals" subsection — gist + readable source name only, no paths, no vault file names
+    source → sources: frontmatter list
+    body allows web-URLs only
+    DEC cross-reference → frontmatter related_decisions (CC-SU.5)
   bind:
-    add the capture to a track's "Related entities" → "Sources"/"Artifacts", or to the sources/source/"Related entities" of a fitting DEC/TRK (by topic)
+    add capture to a track's "Related entities" → "Sources"/"Artifacts", or to the sources/source/"Related entities" of a fitting DEC/TRK by topic
   atomicCardsOnlyWhen:
-    material introduces a new decision/question/risk/contradiction, and only strategic/long-lived (still relevant in a month/quarter); a transient one → a signal in a long-term DEC, not a standalone card; purely reference material does not require them
+    material introduces a new decision/question/risk/contradiction, only strategic/long-lived, still relevant in a month/quarter
+      transient → signal in a long-term DEC, not a standalone card
+    purely reference material requires none
   outOfScope:
-    material outside the scope of all entities → explicitly record "not bound — outside the project scope" in the referring entity (the intake WRK / the track) (a deliberate decision, not an omission)
+    material outside the scope of all entities → record explicitly "not bound — outside the project scope" in the referring entity (intake WRK / track)
+      a deliberate decision, not an omission
   integrity:
-    on a substantial contribution — all created entities formed and linked; no separate index (discovery via grep/SocratiCode)
+    substantial contribution → all created entities formed and linked
+    no separate index, discovery via grep/SocratiCode
 
 Stop:
-  the source is bound to ≥1 reference-bearing entity, and every affected entity carries the signal (two-way)
+  source bound to ≥1 reference-bearing entity
+  every affected entity carries the signal (two-way)
 
 Checks:
-  the signal is written into the file of every affected entity (two-way binding)
-  the source is bound to ≥1 reference-bearing entity
-  card body — only the gist + a readable source name; the source only in the frontmatter
-  atomic cards only for a new decision/question/risk/contradiction, and only strategic/long-lived
-  out of scope → an explicit "not bound — outside the project scope" note
-  a versionable carrier → captured by reference (address + branch + full commit hash + clone date + examined-file list), stays re-fetchable to the same state; content copied only if the owner explicitly requires it
+  CC-ER.1: signal written into the file of every affected entity (two-way binding)
+  CC-ER.2: source bound to ≥1 reference-bearing entity
+  CC-ER.3: card body — gist + readable source name only, source only in frontmatter
+  CC-ER.4: atomic cards only for a new decision/question/risk/contradiction, only strategic/long-lived
+  CC-ER.5: out of scope → explicit "not bound — outside the project scope" note
+  CC-ER.6: versionable carrier captured by reference (address, branch, full commit hash, clone date, examined-file list), re-fetchable, copy only if the owner explicitly requires it
 
 Antipatterns:
-  one-way capture without writing into entities → append the signals to the entity files
-  a capture orphan without a binding → bind to an entity/track
-  a capture/file path in the card body → only the gist + readable name; path in frontmatter
-  a standalone card for a transient one-off/weekly matter → a signal in a long-term entity; no standalone card
-  copying a repo/package's content into sources/ "to keep the source" → capture by reference (address + commit + clone date + examined files); copy content only if the owner explicitly requires it
+  one-way capture without writing into entities → append signals to the entity files
+  capture orphan without a binding → bind to an entity/track
+  capture/file path in the card body → gist + readable name only, path in frontmatter
+  standalone card for a transient one-off/weekly matter → signal in a long-term entity
+  copying a repo/package's content into sources/ "to keep the source" → capture by reference
 
 Continues:
   PV.StateUpdate (new strategic position), PV.Track (bind to a track's "Related entities")

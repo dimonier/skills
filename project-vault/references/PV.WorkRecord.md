@@ -1,65 +1,93 @@
-# PV.WorkRecord - Work record (WRK): atomic capture of each substantive step in a track
+# PV.WorkRecord - Work record (WRK): atomic capture of a substantive track step
 
-> **Trigger:** When a substantive step with a new result (an artifact, a decision, an analysis, a structural vault change) has been completed inside a track, and it must be recorded.
+> **Trigger:** When a substantive step with a new result (artifact, decision, analysis, structural change) is completed inside a track.
 
 ```episteme id="PV.WorkRecord" context="ProjectVault"
 Grounding (FPF):
   builds_on: A.7, A.15.1, A.15.2, E.23, G.11
 
 UseThisWhen:
-  recording each completed substantive step in a track as an atomic WRK file (U.Work, A.15.1), so it is traceable via discovery tools and "Completed moves" stays current
-  not for reconnaissance, small administrative actions, or obvious error fixes (typos, formatting)
+  record each completed substantive step in a track as an atomic WRK (U.Work, A.15.1), traceable via discovery tools
+  not for reconnaissance, small admin actions, obvious error fixes
 
 Result:
-  an atomic work/WRK-*.md marking the step, a "Completed moves" line, auto-regenerated indexes, and (on a substantive signal) a post message
+  atomic work/WRK-*.md marking the step, a "Completed moves" line, regenerated indexes, on a signal a post message
 
 Solution:
   W1.WhenToCreate:
-    create for a substantive step with a new result (artifact via PV.Artifact, a decision, an analysis, a structural vault change) completed inside a track, traceable via grep / SocratiCode / the generated work/_index.md
-    performed_under names the container: the fitting product track, or the service track for a maintenance run that fits no product track (PV.Track T.5)
-    do not create for item 0 in "Next moves" (reconnaissance, freshness check), small admin actions, or fixing obvious errors
+    substantive step with a new result (artifact via PV.Artifact, decision, analysis, structural vault change) completed inside a track
+    traceable via grep / SocratiCode / generated work/_index.md
+    performed_under = container: fitting product track, or service track for a maintenance run fitting no product track (PV.Track T.5)
+    not for: item 0 in "Next moves" (reconnaissance, freshness check), small admin actions, obvious error fixes (typos, formatting)
   W2.CreatingAWRK:
-    determine hhmmss (the completion moment); for a retroactive record whose exact completion moment is unrecoverable, assume the most probable time (best estimate from evidence), agree it with the owner when available, and use it — no placeholder (00:00:00) and no separate field; the assumed time is recorded as-is
+    hhmmss = completion moment
+    retroactive, exact moment unrecoverable → most probable time, best estimate from evidence
+      agree with the owner when available, use it
+      no placeholder (00:00:00), no separate field, recorded as-is
     create project-vault/work/WRK-YYYY-MM-DD-hhmmss.md from work/_template.md
-    frontmatter: id, completed (YYYY-MM-DD hh:mm:ss), performer, performed_under; plan_item_ref (number of the completed "Next moves" item; optional for thin form); enacted_method (applied FPF pattern(s), comma-separated); input_refs (optional for thin form); output_refs; status (performed | partial | probe | rework-needed | capture-pending)
+    frontmatter: id, completed (YYYY-MM-DD hh:mm:ss), performer, performed_under, plan_item_ref, enacted_method, input_refs, output_refs, status
+      plan_item_ref — number of the completed "Next moves" item, optional for thin form
+      enacted_method — applied FPF pattern(s), comma-separated
+      input_refs — incoming entities, optional for thin form
+      output_refs — created/changed entities
+      status: performed | partial | probe (reconnaissance) | rework-needed | capture-pending (material routed, source copy not yet captured/verified)
     body: 1–3 paragraphs about the work done, not duplicating the output artifact
-    run the method-feedback pass at closure (W.4) before finalizing; on a substantive signal → write to post/, otherwise omit the section
+    run the method-feedback pass at closure (W.4) before finalizing
+      substantive signal → post/, else omit the section
     add a "Completed moves" line: [[WRK-YYYY-MM-DD-hhmmss]] — FPF-pattern: the gist
-    regenerate indexes after the WRK with the skill CLI, command all — agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=['all', '--path', '<project-vault>']), human: python <skill>/scripts/vault.py all (updates work/_index.md and tracks/_index.md) — then the same invocation with command verify (exit 1 if an index is stale); when the work touches the vault tooling, record vault.py --version in the WRK; never edit these by hand
-    if the step closes a PlanItem → remove it from "Next moves" (renumber if needed), never strike through, never [x]; partial → leave with a clarification
-    new entities (DEC/TRK) → no separate index (grep/SocratiCode find them); a new track → vault.py tracks
+    regenerate indexes: skill CLI, command all
+      agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=['all', '--path', '<project-vault>'])
+      human: python <skill>/scripts/vault.py all (updates work/_index.md and tracks/_index.md)
+      then same invocation, command verify (exit 1 if an index is stale)
+      work touches vault tooling → record vault.py --version in the WRK body
+      never edit these files by hand
+    step closes a PlanItem → remove it from "Next moves" (renumber if needed), never strike through, never [x]
+      WRK recorded in "Completed moves"
+      partial → leave with a clarification
+    new entities (DEC/TRK) → no separate index (grep/SocratiCode find them)
+    a new track → vault.py tracks
   W3.TrackResumption:
-    reading order on return: the ProblemCard@Context in the track body → "Next moves" (remaining PlanItems) → "Completed moves" (list of WRKs; open the atomic file if needed) → item 0 in "Next moves" (resumption actions, if present)
+    reading order on return: ProblemCard@Context (problem side, context, scope cut) → "Next moves" (remaining PlanItems) → "Completed moves" (WRKs, open the atomic file if needed)
+      then item 0 in "Next moves" (resumption actions, if present)
   W4.MethodFeedbackAtClosure (optional pass):
-    recall "rethink events": a decision revisited ≥2 times; a skill rule that proved ambiguous; a first version corrected after checking the source (fpf-core/DPF); an owner clarification that removed an ambiguity
-    emit only if ≥1 threshold holds: closes a gap in the skill or corrects a wrong rule (not a one-off fact); a clearer/more precise rule would cut decision time/error rate/reasoning length on the next pass; the same "rethink" recurred ≥2 times across cases
-    do not emit situational trivia (typos, cosmetics, one-off puzzlement)
-    on a substantive signal: write one message file into post/ (PV.Post) referencing the WRK id, the exact rule locus (PatternID/section), the essence, and a concrete proposed fix; never emit, on the owner's behalf, a decision that requires the owner's choice — list the options instead
-    no signal → the section is absent; an absent section is a result, not an omission
+    private projection of the improvement loop (E.23) + refresh telemetry (G.11) at WRK closure: skill-gap signal not lost
+    recall "rethink events":
+      decision revisited ≥2 times
+      skill rule that proved ambiguous
+      first version corrected after checking the source (fpf-core/DPF)
+      owner clarification that removed an ambiguity
+    emit only if ≥1 threshold holds (light, no token counters):
+      closes a gap in the skill (missing rule) or corrects a wrong rule — not a one-off fact of the case
+      a clearer/more precise rule would cut decision time, error rate, or reasoning length on the next pass
+      the same "rethink" recurred ≥2 times across different cases
+    do not emit: situational trivia (typos, cosmetics, one-off puzzlement), anything not changing speed/accuracy/reasoning cost
+    substantive signal → one message file into post/ (PV.Post): WRK id, rule locus (PatternID/section), essence, proposed fix
+      never emit, on the owner's behalf, a decision requiring the owner's choice — list the options
+    no signal → "Method feedback" section absent ("no gaps found"), an absent section is a result, not an omission
 
 Stop:
-  the step is recorded as an atomic WRK with full frontmatter, a "Completed moves" line, regenerated indexes, and (on a substantive signal) a filled "Method feedback" section
+  step recorded as an atomic WRK with full frontmatter, a "Completed moves" line, regenerated indexes, on a signal a filled "Method feedback" section
 
 Checks:
-  a WRK for a substantive step with a result; not for trifles/reconnaissance
-  an atomic file with full frontmatter (id, completed, performer, performed_under, enacted_method, status)
-  body 1–3 paragraphs, not duplicating the output artifact; an optional "Method feedback" block may follow
-  a "Completed moves" line added; indexes regenerated by vault.py all
-  a closed PlanItem removed from "Next moves"
-  the method-feedback pass (W.4) ran at closure; a substantive signal → post/, otherwise the "Method feedback" section is absent (not written)
-  a retroactive WRK uses an assumed completion time (most probable, agreed with the owner when available) — never a fabricated or placeholder time
+  CC-WR.1: WRK only for a substantive step with a result, not trifles/reconnaissance
+  CC-WR.2: atomic file, full frontmatter
+  CC-WR.3: body 1–3 paragraphs, not duplicating the artifact, optional "Method feedback" block
+  CC-WR.4: "Completed moves" line added, indexes regenerated by vault.py all
+  CC-WR.5: closed PlanItem removed from "Next moves"
+  CC-WR.6: method-feedback pass (W.4) ran at closure, signal → post/, else section absent
+  CC-WR.7: retroactive WRK completion time assumed, never fabricated or placeholder
 
 Antipatterns:
   a WRK for reconnaissance/a typo → do not create
-  the WRK body = a copy of the artifact → 1–3 paragraphs about the work, not the content
+  WRK body = a copy of the artifact → 1–3 paragraphs about the work
   indexes edited by hand → only vault.py all
-  a PlanItem struck through instead of removed → remove it; the WRK records it
-  method feedback as a mandatory ritual recording every word → run only at closure, only when the threshold fires; omit the section otherwise
-  emitting a method-feedback signal on the owner's behalf → list options; do not decide for the owner
-  a fabricated or placeholder completion time for a retroactive WRK → assume the most probable time, agree with the owner when available, use it
+  PlanItem struck through instead of removed → remove it, the WRK records it
+  method feedback as a mandatory ritual → only at closure, only when the threshold fires
+  signal emitted on the owner's behalf → list options, do not decide
+  fabricated or placeholder completion time → most probable time, agreed with the owner when available
 
 Continues:
-  PV.Track (the container), PV.Post (method-feedback emission), PV.Artifact (the recorded output)
+  PV.Track (container), PV.Post (method-feedback emission), PV.Artifact (recorded output)
 
 Reopen:
   A.15.1 / A.7 / E.23 / G.11 revision

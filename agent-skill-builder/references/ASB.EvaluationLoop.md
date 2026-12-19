@@ -26,7 +26,7 @@ dependencies:
 Use this pattern to run the `draft → test → review → improve` loop. The mechanics of
 the loop (with-skill vs baseline spawning, assertion drafting, grading, benchmark
 aggregation, human review) live in the `skill-creator` skill — this card covers the
-three disciplines that make the loop *honest*, and the headless adaptation.
+four disciplines that make the loop *honest*, and the headless adaptation.
 
 ### ASB.EvaluationLoop:2 - Problem
 
@@ -48,7 +48,7 @@ pattern text yields 1.00 by construction.
 
 ### ASB.EvaluationLoop:4 - Solution
 
-1. **Run the `skill-creator` loop**, applying three disciplines on top:
+1. **Run the `skill-creator` loop**, applying four disciplines on top:
 2. **Baseline is mandatory.** Every iteration runs with-skill *and* a baseline
    (no-skill for a new skill, the old skill for an improvement — snapshot it first),
    so the delta is attributable, not assumed.
@@ -61,7 +61,16 @@ pattern text yields 1.00 by construction.
    - **Parrot-check** — re-run with the matching worked slice redacted; if the output
      collapses, the pattern leaned on the slice, not the rule.
    Report the circular delta as an *upper bound*, separately from the non-circular delta.
-5. **Headless adaptation.** Without subagents: run serially, skip quantitative
+5. **Assertion form — an assertion must be able to fail observably.** Every
+   assertion names a failure mode the procedure alone does not exclude; an
+   assertion that restates a procedure step is dropped. Its verdict is an
+   observable artifact a second party can re-check — a deterministic check
+   (script exit code, exact value, quote match) where the outcome is
+   mechanically decidable, or a named judge or human with an anchored criterion
+   where judgment is required. Where an assertion counts, it defines its unit
+   (and exclusions) in the same statement. A self-reported pass without the
+   artifact is not evidence.
+6. **Headless adaptation.** Without subagents: run serially, skip quantitative
    benchmarks, present results inline, save outputs for the user — the human review
    loop compensates for the lost rigor.
 
@@ -89,6 +98,7 @@ construction. Baseline + non-circular probes are the counterweight to both.
 | CC-EL.2 | At least one test prompt deviates from the skill's own worked slices. |
 | CC-EL.3 | Self-eval uses a non-circular probe; the circular delta is reported separately. |
 | CC-EL.4 | Outputs, grading, benchmark, and feedback are saved for the next iteration. |
+| CC-EL.5 | Every assertion names a failure the procedure alone does not exclude, defines its unit where it counts, and has an observable verdict artifact — a deterministic check, or a named judge or human with a criterion; a self-reported pass without the artifact is not evidence. |
 
 ### ASB.EvaluationLoop:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -97,6 +107,9 @@ construction. Baseline + non-circular probes are the counterweight to both.
 | Vibe-only ("I'll try it a few times") | Run with-skill vs without-skill on 2–3 realistic prompts; capture outputs. |
 | Optimize on the skill's own examples | Add a prompt that deviates from the worked slices. |
 | Circular self-grade | Blind-preference / generalization / parrot-check probes; report separately. |
+| Assertion restates a procedure step | Name the failure the procedure alone does not exclude; drop the restating assertion. |
+| Number without a unit of count | State what is counted and what is excluded in the same assertion. |
+| Self-reported pass without an artifact | Produce the artifact a second party can re-check: a deterministic check, or a named judge or human with a criterion. |
 
 ### ASB.EvaluationLoop:9 - Consequences
 
@@ -107,8 +120,8 @@ self-eval keeps the framework honest about its own quality.
 ### ASB.EvaluationLoop:10 - Rationale
 
 `E.21` evaluates pattern quality, `E.23` drives improvement, `C.35` admits generated
-carriers. The three disciplines (baseline, generalization, non-circular) are what stop
-the loop from flattering the author.
+carriers. The four disciplines (baseline, generalization, non-circular, assertion
+form) are what stop the loop from flattering the author.
 
 ### ASB.EvaluationLoop:11 - SoTA-Echoing
 
@@ -117,6 +130,7 @@ the loop from flattering the author.
 | `skill-creator` draft → test → review → improve loop | Adopt (referenced) | Loop mechanics are cited, not reproduced | Reopen on a `skill-creator` workflow change |
 | AS-DPF `AS.6` Evaluation Loop (merged 2026-10-04) | Adopt | Baseline, generalization, headless adaptation | — merged into this DPF |
 | AS-DPF `AS.QR:2.1` non-circular self-eval (merged 2026-10-04) | Adopt | Blind-preference / generalization / parrot-check probes | — merged into this DPF |
+| Incoming proposal (2026-12-19, cold test with a control arm) | Adopt (narrowed) | Assertion form (`:4`, `CC-EL.5`, `:8`); baseline, fixtures, and judge discipline stay with `agent-skill-evaluation`; no size gate on acceptance, no mandatory external judge | Reopen on multi-run evidence with a weak model |
 
 ### ASB.EvaluationLoop:12 - Relations
 
