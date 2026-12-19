@@ -1,5 +1,6 @@
 ---
 name: dpf-business-analysis
+license: MIT
 description: |
   Business Analysis & Requirements Engineering (compacted runtime projection). Use when:
   identifying stakeholders, eliciting or specifying requirements, prioritizing, validating,
@@ -42,3 +43,7 @@ life cycle: `stakeholder-identification` → `requirement-elicitation` →
 `requirement-validation`, `requirement-traceability`) → `requirement-change-management`;
 four source-of-requirements techniques branch before specification:
 `business-process-modeling`, `use-case-modeling`, `data-requirements`, `security-requirements`.
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`). Based on the First Principles Framework (FPF) by Anatoly Levenchuk, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). FPF patterns are supplied by `fpf-core`.

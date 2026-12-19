@@ -1,5 +1,6 @@
 ---
 name: agent-clarity
+license: MIT
 description: >-
   Make an AI agent's output to a human plain, unambiguous, and short while
   preserving technical meaning. Use when the agent formulates or revises any
@@ -38,4 +39,8 @@ Full pass order: `CLR.PlainRewrite` (what the message conveys) → `CLR.Controll
 
 - **Router is the index.** An id absent from the routing table does not exist — answer "no"; do not search files.
 - **Read once.** Reuse an already-read card from context.
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`). Based on the First Principles Framework (FPF) by Anatoly Levenchuk, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). FPF patterns are supplied by `fpf-core`.
 

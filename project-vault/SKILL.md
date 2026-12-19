@@ -1,5 +1,6 @@
 ---
 name: project-vault
+license: MIT
 description: >-
   Maintains project state in a markdown vault: a single decision card carrying
   decisions, questions, risks, contradictions as status-based positions
@@ -58,3 +59,7 @@ When a judgment is ambiguous (a decision's status, material binding, a
 risk/contradiction wording, any action that may diverge from the owner's intent) —
 **ask the owner, do not decide silently**. The remaining constraints are in the
 `Checks` slot of each `references/PV.*.md`.
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`). Based on the First Principles Framework (FPF) by Anatoly Levenchuk, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). FPF patterns are supplied by `fpf-core`.

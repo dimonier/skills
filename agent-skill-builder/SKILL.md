@@ -1,5 +1,6 @@
 ---
 name: agent-skill-builder
+license: MIT
 description: |
   Guide for deciding when to create agent skills, how to design them well,
   and what anti-patterns to avoid. Use when: (1) creating a new skill,
@@ -90,3 +91,7 @@ If the owner is dissatisfied or refines the process, offer to update this skill 
 its `description`, the routing table, or a `references/*.md` body (see
 `ASB.Evolution`). The evolution of the DPF content itself follows
 `pattern-language-as-agent-skill` (`PLAS.QualityAndRefresh`).
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`). Based on the First Principles Framework (FPF) by Anatoly Levenchuk, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). FPF patterns are supplied by `fpf-core`.

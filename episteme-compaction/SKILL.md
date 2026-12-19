@@ -1,5 +1,6 @@
 ---
 name: episteme-compaction
+license: MIT
 description: |
   Lossless compaction of epistemes: prose ↔ compact typed-slot notation (F4-F5;
   ~65% median token savings, measured on the instruction-file corpus) with a
@@ -42,3 +43,7 @@ The dominant chain is a rendering pipeline: start at `references/ECPF.1.md` (for
 ## Single surface
 
 `references/` is the consumer surface of this projection. Each card is one `episteme` block: no card frontmatter (identity = filename stem + body heading; FPF grounding = in-block `Grounding (FPF)` slot; local links = `Continues`/`Reopen`). No `INDEX.md`, `relations.md`, graph generator, or evals are shipped — the dependency graph and provenance live in the canonical source. `SKILL.md` is routing-only. Prose reconstruction of this projection is out of scope (a skill is read, not reconstructed).
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`). Based on the First Principles Framework (FPF) by Anatoly Levenchuk, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). FPF patterns are supplied by `fpf-core`.

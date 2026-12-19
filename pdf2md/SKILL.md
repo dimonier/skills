@@ -1,5 +1,6 @@
 ---
 name: pdf2md
+license: MIT
 description: Convert PDF files to Markdown — extracts text with pdfplumber and describes images/diagrams via a local vision-language model. Use when the user asks to extract PDF content, convert presentation slides to text, transcribe conference talks from PDFs, or OCR diagrams and charts from documents.
 ---
 
@@ -139,3 +140,7 @@ See `references/vl-prompt.md` for the full prompt template and tuning guide.
 ---
 
 > **Evolution rule:** If you are dissatisfied with the extraction quality or the workflow, identify what to change (prompt, script parameters, dependencies) and offer to update this skill. The prompt lives in `references/vl-prompt.md`; the extraction logic in `scripts/extract_pdfs.py`.
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`).

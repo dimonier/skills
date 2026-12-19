@@ -15,3 +15,4 @@ wheels/
 *.mp3
 *.mp4
 ~$*.*
+post/

@@ -1,5 +1,6 @@
 ---
 name: reverse-engineering-texts
+license: MIT
 description: Reverse-engineer texts into a reusable structural blueprint (reverse outlining, argument mining, copy teardown). Use when the user asks to analyze a text’s thesis, hook, framework (AIDA/PAS/PASTOR/BAB), argument map, rhetoric (Ethos/Pathos/Logos), or when they want to convert “text → structure/blueprint” to reuse patterns in writing, specs, prompts, or marketing.
 ---
 
@@ -173,3 +174,7 @@ then derive Deliverable B strictly from the completed blueprint.
   - `references/modeA-scientific-mini.md`
   - `references/modeC-philosophical-ambiguity.md`
 - Framework markers: [references/framework-markers.md](references/framework-markers.md)
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`).

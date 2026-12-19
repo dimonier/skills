@@ -7,18 +7,18 @@ Skills for AI agents in the [Agent Skills specification](https://agentskills.io/
 - [How to Use](#how-to-use)
   - [Installation](#installation)
   - [Example workflows](#example-workflows)
-- [Project Management](#project-management)
+- [Project & Analysis](#project--analysis)
   - [Project Vault](#project-vault)
+  - [Business Analysis](#business-analysis)
+  - [System Analysis](#system-analysis)
 - [Skill & Framework Authoring](#skill--framework-authoring)
   - [Agent Skill Builder](#agent-skill-builder)
   - [Pattern Language as Agent Skill](#pattern-language-as-agent-skill)
-- [Requirements Engineering](#requirements-engineering)
-  - [Business Analysis](#business-analysis)
 - [Reasoning, Writing & Compaction](#reasoning-writing--compaction)
   - [Agent Clarity](#agent-clarity)
   - [Episteme Compaction](#episteme-compaction)
+- [Text & Document Processing](#text--document-processing)
   - [Reverse-Engineering Texts](#reverse-engineering-texts)
-- [Document Processing](#document-processing)
   - [PDF to Markdown](#pdf-to-markdown-pdf2md)
 - [Note: FPF Library skills](#note-fpf-library-skills)
 - [License and attribution](#license-and-attribution)
@@ -40,7 +40,7 @@ The agent picks a skill up automatically when a request matches its `description
 3. Keep the folder intact so that the path is `<skills dir>/<skill name>/SKILL.md`.
 4. Restart the agent so it re-reads the skill list.
 
-Some skills are derived from the First Principles Framework and declare **Depends on:** `fpf-core`. For those, also install `fpf-core` from the [FPF Library skills repository](https://github.com/dimonier/fpf-library-skills) — see the [note at the end](#note-fpf-library-skills).
+Some skills are based on the First Principles Framework and declare **Depends on:** `fpf-core`. For those, also install `fpf-core` from the [FPF Library skills repository](https://github.com/dimonier/fpf-library-skills) — see the [note at the end](#note-fpf-library-skills).
 
 ### Example workflows
 
@@ -56,7 +56,7 @@ Some skills are derived from the First Principles Framework and declare **Depend
 - User: "This status update is bloated and ambiguous — make it readable for the team"
 - AI loads `agent-clarity/SKILL.md` and rewrites the message: subject and predicate recovered, terms fixed, sentence and paragraph length reduced, no preamble or invented context.
 
-## Project Management
+## Project & Analysis
 
 ### Project Vault
 
@@ -74,6 +74,42 @@ Local Practices Framework (LPF) for keeping project state in a structured markdo
 **Depends on:** `fpf-core`
 
 **Location:** `project-vault/`
+
+### Business Analysis
+
+Covers the full requirements lifecycle — stakeholder identification, elicitation, problem-vs-solution separation, specification, prioritization, validation, traceability and change management — plus four source-of-requirements techniques: business process modeling, use case modeling, data requirements and security requirements. Delivered as 12 compacted pattern cards, each routed from the working difficulty rather than from file order.
+
+**Use when:**
+- Identifying and managing stakeholders
+- Eliciting, specifying, prioritizing, validating or tracing requirements
+- Managing requirements changes and scope creep
+- Modeling business processes or use cases
+- Defining data or security requirements
+
+**Skill id:** `dpf-business-analysis`
+
+**Depends on:** `fpf-core`
+
+**Location:** `business-analysis/`
+
+### System Analysis
+
+Turn an agreed problem or requirement into a self-contained system-analysis artifact — as-is → structure separation → target solution → data model → contracts → flows → security → acceptance — that directly precedes implementation and can be used to accept and trace the result. Eight `SA.*` cards cover the full 19-step analysis run, separating independent structures (carrier / address / access / lifecycle), repairing conflated terms, verifying as-is against code and sources, comparing solution options with the honest price of the choice, designing contracts, mapping trust boundaries and threats, and building acceptance scenarios with requirement traceability. Stack- and carrier-invariant; coordinates with `dpf-business-analysis` on the problem side and `dpf-systems-engineering` on the realization side.
+
+**Use when:**
+- Running a full system analysis from an agreed problem to acceptance
+- Verifying the as-is state against code or sources instead of conjecture
+- Separating independent structures or repairing conflated terms
+- Comparing solution options and stating the price of the choice
+- Designing contracts or mapping trust boundaries, threats and residual risks
+- Building acceptance scenarios and requirement traceability
+- Requests phrased as «системный анализ» or «постановка задачи на разработку»
+
+**Skill id:** `system-analysis`
+
+**Depends on:** `fpf-core`; coordinates with `dpf-business-analysis` and `dpf-systems-engineering`
+
+**Location:** `system-analysis/`
 
 ## Skill & Framework Authoring
 
@@ -108,28 +144,9 @@ Author and improve a Domain Principle Framework (DPF) or Local Practices Framewo
 
 **Location:** `pattern-language-as-agent-skill/`
 
-## Requirements Engineering
-
-### Business Analysis
-
-Covers the full requirements lifecycle — stakeholder identification, elicitation, problem-vs-solution separation, specification, prioritization, validation, traceability and change management — plus four source-of-requirements techniques: business process modeling, use case modeling, data requirements and security requirements. Delivered as 12 compacted pattern cards, each routed from the working difficulty rather than from file order.
-
-**Use when:**
-- Identifying and managing stakeholders
-- Eliciting, specifying, prioritizing, validating or tracing requirements
-- Managing requirements changes and scope creep
-- Modeling business processes or use cases
-- Defining data or security requirements
-
-**Skill id:** `dpf-business-analysis`
-
-**Depends on:** `fpf-core`
-
-**Location:** `business-analysis/`
-
 ## Reasoning, Writing & Compaction
 
-Methods for producing and inspecting structured text: plain agent output, token-economical episteme notation, and reverse-engineering of existing texts.
+Methods for producing and inspecting structured text: plain agent output and token-economical episteme notation.
 
 ### Agent Clarity
 
@@ -161,6 +178,10 @@ Lossless compaction of epistemes: prose ↔ compact typed-slot notation at the F
 
 **Location:** `episteme-compaction/`
 
+## Text & Document Processing
+
+Skills for working with finished texts and documents: reverse-engineering existing texts into reusable blueprints, and extracting PDF content into Markdown.
+
 ### Reverse-Engineering Texts
 
 Turn a finished text into a reusable `TeardownBlueprint`: reverse outlining, thesis and hook, macro-structure, argument map with evidence anchors, Ethos/Pathos/Logos mapping, and framework detection (AIDA, PAS, PASTOR, BAB). Supports immanent, transcendent and hybrid analysis modes, plus a mandatory ambiguity model when several readings are plausible, quality gates, and a strict output contract (blueprint first, human-readable report only as a derivation).
@@ -172,8 +193,6 @@ Turn a finished text into a reusable `TeardownBlueprint`: reverse outlining, the
 - Handling a text whose intent or key terms are genuinely ambiguous
 
 **Location:** `reverse-engineering-texts/`
-
-## Document Processing
 
 ### PDF to Markdown (pdf2md)
 
@@ -195,10 +214,10 @@ Extract PDF content into clean Markdown: text as-is via `pdfplumber`, plus image
 
 The FPF core and the domain frameworks it governs now live in a separate repository: **[dimonier/fpf-library-skills](https://github.com/dimonier/fpf-library-skills)**. It contains `fpf-core` (the root of the dependency chain), 40 `dpf-*` domain frameworks, and the `fpf-library-sync` maintenance tooling.
 
-Install that repository alongside this collection whenever a skill here declares **Depends on:** `fpf-core`. The FPF-derived skills in this repository (`agent-clarity`, `agent-skill-builder`, `business-analysis`, `episteme-compaction`, `pattern-language-as-agent-skill`, `project-vault`) are compacted runtime projections or FPF-grounded DPF/LPF carriers: they keep the method, triggers and routing, while provenance, full pattern bodies and the dependency graph stay in their canonical sources.
+Install that repository alongside this collection whenever a skill here declares **Depends on:** `fpf-core`. The FPF-based skills in this repository (`agent-clarity`, `agent-skill-builder`, `business-analysis`, `episteme-compaction`, `pattern-language-as-agent-skill`, `project-vault`, `system-analysis`) are compacted runtime projections or FPF-grounded DPF/LPF carriers: they keep the method, triggers and routing, while provenance, full pattern bodies and the dependency graph stay in their canonical sources.
 
 The framework itself is by Anatoly Levenchuk: [github.com/ailev/FPF](https://github.com/ailev/FPF) (CC BY 4.0).
 
 ## License and attribution
 
-This repository is released under the [MIT License](LICENSE) (© Dmitry Ulanov). Where FPF Library material is quoted or abridged, the upstream attribution applies: framework text © Anatoly Levenchuk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Third-party material quoted inside a framework text remains with its own rights holders.
+This repository and every skill in it are released under the [MIT License](LICENSE) (© 2026 Dmitry Ulanov). Where FPF Library material is quoted or abridged, the upstream attribution applies: framework text © Anatoly Levenchuk, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

@@ -1,5 +1,6 @@
 ---
 name: pattern-language-as-agent-skill
+license: MIT
 description: |
   Compacted runtime projection of the Pattern Language as Agent Skill (PLAS) LPF.
   Author and improve a Domain Principle Framework (DPF) or Local Practices Framework
@@ -53,3 +54,7 @@ First load `references/PLAS.EntryRoute.md` — it decides whether a DPF-skill is
 ## Guardrails
 
 When a judgment is ambiguous — dropping or widening source content, placing an attachment, renaming a marker, or any choice that could diverge from the owner's intent — **ask the owner before acting**. Deployment is owner-owned: the authoring agent edits only the repo carrier; the installed copy is synced exclusively by the owner.
+
+## License and attribution
+
+© 2026 Dmitry Ulanov. This skill is licensed under the MIT License (see `LICENSE`). Based on the First Principles Framework (FPF) by Anatoly Levenchuk, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). FPF patterns are supplied by `fpf-core`.
