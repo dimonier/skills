@@ -42,7 +42,7 @@ Solution:
     where the CLI is available, python <skill>/scripts/vault.py next-id (or next-id TRK; agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=[...])) does the same mechanically and is preferred — a convenience, not an obligation
     integrity via the same script, command check (no duplicates, no ID desync, no id without a number)
   CLI:
-    one copy, in the skill: <skill>/scripts/vault.py (with export_dec.py, build_relations.py, check_frontmatter.py); not copied into the vault — project-vault/scripts/ holds only project-specific scripts, if any
+    one copy, in the skill: <skill>/scripts/vault.py; not copied into the vault — project-vault/scripts/ holds only project-specific scripts, if any
     human: python <skill>/scripts/vault.py <command> [--path <path-to-project-vault>]
     agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=[...])
     without --path: ./project-vault under the current directory, or the current directory itself when it holds work/ or tracks/; from any other working directory pass --path
