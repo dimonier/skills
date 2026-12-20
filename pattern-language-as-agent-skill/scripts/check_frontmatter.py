@@ -2,7 +2,7 @@
 """Parametrized frontmatter check for a DPF/LPF-skill full carrier.
 
 Norm: PLAS.QualityAndRefresh:4 item 4 (CC-QR.6). This file is the reference
-implementation shipped with the PLAS full and compacted carriers. The CONTRACT is
+implementation shipped with the PLAS carriers. The CONTRACT is
 normative, not this file path: a carrier may host its own implementation; this
 reference is for authors to copy.
 

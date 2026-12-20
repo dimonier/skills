@@ -53,7 +53,8 @@ Solution:
       mechanical, preferred, a convenience not an obligation
     integrity: same script, command check (no duplicates, no ID desync, no id without number)
   CLI:
-    one copy in the skill: <skill>/scripts/vault.py (alongside export_dec.py, build_relations.py, check_frontmatter.py)
+    one copy in the skill: <skill>/scripts/vault.py (with export_dec.py — runtime scripts only)
+    build_relations.py, check_frontmatter.py serve the full skill, not this runtime projection
     not copied into the vault: project-vault/scripts/ holds only project-specific scripts, if any
     human: python <skill>/scripts/vault.py <command> [--path <path-to-project-vault>]
     agent: run_python_script(skill='project-vault', path='scripts/vault.py', args=[...])

@@ -146,6 +146,15 @@ what the reading agent uses to apply the method: (a) the method/procedure itself
      case, because the projection always names its canonical source (`:4` item 1 there).
      A non-self-sufficient (FPF-grounded) carrier keeps its FPF link as a `Grounding (FPF)`
      slot **inside** the `episteme` block, since the frontmatter home is gone.
+   - **Carrier-ownership / editing notes** — statements about which layer is
+     canonical, who edits the skill, a `Single surface` note: they instruct the
+     editor (design time), not the runtime consumer, and are dropped from the
+     runtime projection with the rest of the production data.
+   - **Authoring/edit-time dependencies** — the dependency declaration
+     (`**Depends on:**` or equivalent) in a runtime projection names only
+     dependencies the reading agent needs at runtime to apply the method; skills
+     needed only to create, edit, or refresh the skill are dropped with the
+     maintainer data and stay in the canonical carrier's relations.
    - **The `:12 Relations` section** that duplicates the router graph — a case of the
      previous item (the graph lives in the canonical source).
 
@@ -254,8 +263,9 @@ ships no validator; a carrier may add one).
 | CC-CP.6 | The split is verified at authoring by review under `ECPF.2` (a carrier-supplied validator is optional), free of LEAK/DROP — the reading agent can tell source claims from inference. Prose reconstruction is **not** required (out of scope). |
 | CC-CP.7 | Token-savings figures are cited only for the measured text class (not generalized from a different corpus). |
 | CC-CP.8 | The owner is informed of the accepted trade-offs (restricted readership, lost normative force, limited saving, dependency) — not only of the saving. |
-| CC-CP.9 | Move 1 leaves only the runtime allow-list (method + entry/trigger + router); production/derivation meta-description, provenance/readiness metadata, and **all** card frontmatter (plus the `:12 Relations` section) are removed from the compacted form (the canonical PLAS carrier retains them). |
+| CC-CP.9 | Move 1 leaves only the runtime allow-list (method + entry/trigger + router); production/derivation meta-description, provenance/readiness metadata, carrier-ownership/editing notes (which layer is canonical, who edits the skill), and **all** card frontmatter (plus the `:12 Relations` section) are removed from the compacted form (the canonical PLAS carrier retains them). |
 | CC-CP.10 | The compacted carrier's `description` carries the canonical `description` text unchanged (the canonical carrier is its single owner; compaction does not produce a second `description`). On divergence the compact projection is repaired, never the canonical `description`. |
+| CC-CP.11 | A dependency declaration in the compacted projection (`**Depends on:**` or equivalent) names only dependencies the reading agent needs at runtime to apply the method; skills needed only to create, edit, or refresh the skill are not listed (they remain in the canonical carrier's relations). |
 
 ### ASB.Compaction:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -271,6 +281,8 @@ ships no validator; a carrier may add one).
 | Source facts swept into brackets | Keep `sourceClaims` non-bracketed; verify by review under `ECPF.2`. |
 | Generalizing a measured % to "skills in general" | Cite the figure only for its measured text class. |
 | Production/provenance/frontmatter content left in the compacted skill | Apply the Move-1 delete-list; remove it from the runtime projection. |
+| `Single surface` / carrier-ownership note kept in the compacted skill | Delete it: the runtime consumer executes the skill, it does not edit it. |
+| Authoring/editing skill listed in the projection's `Depends on` | Keep only runtime-needed dependencies; the rest stay in the canonical source. |
 | Maintainer data deleted from the canonical source too | Remove only from the compacted projection; keep the canonical PLAS carrier (later refinement depends on it). |
 | Re-authoring `description` in the compacted carrier (a second, reworded trigger) | Copy the canonical `description` unchanged; repair a divergence on the compact projection, not on the canonical `description`. |
 | Restating `ECPF.2`'s rules in this skill | Reference `ECPF.2`; duplication is harmful (`CC-CP.4`). |
@@ -313,6 +325,7 @@ split discipline still is.
 | Incoming proposal (2026-09-13, from `FPF` applying this pattern to `dpf-systems-engineering`) | Adopt | Move-1 "allow-list, not router-duplication" clause; `CC-CP.3` `sourceClaims`-only case; `:5` reference to the sanctioned PLAS procedural template; validator reframed (none shipped — carrier-optional) | Reopen if the compaction/PLAS boundary or a validator edition changes |
 | Incoming proposal (2026-09-14, from `pattern-language-as-agent-skill`) | Adopt | Move-1 wording (per-card frontmatter removed by the allow-list, entirely); coordination with `PLAS.CompactedProjection` (`:12`) | Reopen if the compaction/PLAS boundary changes |
 | Owner decision (2026-12-17): `description` is identical in the canonical and the compacted carrier; compaction does not produce a second `description` | Adopt | `:4` carrier-identity rule; `CC-CP.10`; `:8` anti-pattern | Reopen if a class of skills needs its own trigger vocabulary in the compact projection |
+| Owner remark (2026-12-20, via `pattern-language-as-agent-skill`): the compact projection keeps only runtime-needed dependencies and drops carrier-ownership notes | Adopt | Move-1 delete-list; `CC-CP.9`; `CC-CP.11`; `:8` anti-patterns | Reopen if a compacted projection needs an authoring dependency at runtime |
 
 Best-known line: delete first, then compress the remainder — **and only on owner
 consent**. Rejected rivals: "compress a whole instructional skill as notation"

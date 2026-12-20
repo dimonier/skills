@@ -2,20 +2,20 @@
 """Kitchen-free gate: scan a DPF-skill's published surface for internal-kitchen leaks.
 
 Norm: PLAS.SkillLayout:4 item 14 (CC-SL.16) + PLAS.QualityAndRefresh:4 item 10
-(CC-QR.11) — edition 2026-10-20 (DEC-0049). This is the canonical,
-maintainer-only implementation shipped with the full PLAS carrier.
+(CC-QR.11) — edition 2026-10-20 (DEC-0049). This is the maintainer-only
+reference implementation shipped with the PLAS skill carrier.
 
 Placement contract (hybrid):
   * the CONTRACT is primary and lives in PLAS.QualityAndRefresh:4 item 10;
-  * this file is the canonical implementation (edition-labeled above);
+  * this file is the reference implementation (edition-labeled above);
   * a local copy in another carrier's scripts/ is a PINNED DERIVATIVE: keep this
     edition label, never edit PATTERNS independently (E.4.PFR:3.2 — one
     assertion, derived copies); only ALLOW_LIST is carrier data — maintain the
     entries for YOUR carrier there;
   * the compacted projection ships a PINNED COPY of this file — a reference for
     downstream authors and an in-place gate against its own root
-    (--root <compact-carrier>); the canonical edition stays here in the full
-    carrier.
+    (--root <compact-carrier>); both carriers ship the same file under the same
+    edition label.
 
 Scanned surface (published): SKILL.md + references/*.md, including generated
 surfaces (relations.md, INDEX.md). NOT scanned: scripts/, evals/, assets/ —
@@ -62,7 +62,13 @@ PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
     ),
     ("session-id", re.compile(r"\bses_[A-Za-z0-9]"), "session id"),
     ("tool-name", re.compile(r"(?i)\bopencode\b"), "authoring tool name"),
-    ("machine-path", re.compile(r"[A-Za-z]:[\\/]"), "machine path (drive letter)"),
+    # a drive letter must not be preceded by an alphanumeric character, so the
+    # `s:/` inside `https://…` (a licence URL) is not a machine path
+    (
+        "machine-path",
+        re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]"),
+        "machine path (drive letter)",
+    ),
     ("home-path", re.compile(r"~/"), "machine-specific home path"),
 ]
 
@@ -72,7 +78,7 @@ PATTERNS: list[tuple[str, re.Pattern[str], str]] = [
 # enumerating what it forbids, or a named-source citation). An entry that
 # matches nothing in the scanned run is reported as stale (error only with
 # --strict-allowlist; expected noise when scanning a different carrier root,
-# since the list is shared across the PLAS full/compact carriers by relative path).
+# since the list is shared across carriers by relative path).
 ALLOW_LIST: dict[tuple[str, str], str] = {
     ("references/PLAS.SelfSufficient.md", "vault-word"): "norm text: item 7 / CC-SS.6 / anti-pattern name the banned vocabulary to forbid it",
     ("references/PLAS.SelfSufficient.md", "vault-path"): "norm text: item 7 / CC-SS.6 enumerate the banned path form",

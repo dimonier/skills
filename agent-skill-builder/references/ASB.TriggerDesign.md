@@ -61,6 +61,12 @@ frontmatter and the whole skill fails to load.
    when semantically correct.
 6. **Anti-recursion.** The `description` is a trigger, not a body — no procedure
    steps in it.
+7. **Trigger content only.** The `description` carries WHAT, WHEN, and
+   disambiguating key context (`CC-TD.1`, `CC-TD.3`). A dependency note
+   ("Depends on …") or a provenance note is not a trigger fact: a dependency
+   belongs in the body's dependency declaration, production/derivation notes
+   stay in the canonical carrier. Such a note taxes every session that reads
+   the metadata and does not help the skill fire.
 
 **Examples.**
 
@@ -97,6 +103,7 @@ save tokens at the cost of ever firing. Pushy-and-specific is the counterweight.
 | CC-TD.4 | The description contains no execution/procedure steps. |
 | CC-TD.5 | The `description` is YAML-safe (block scalar or quotes on `:` + space). |
 | CC-TD.6 | WHEN/near-miss phrases are written in the user's actual working language(s). |
+| CC-TD.7 | The description carries trigger content only: no dependency ("Depends on …") or provenance notes; a dependency belongs in the body's dependency declaration. |
 
 ### ASB.TriggerDesign:8 - Common Anti-Patterns and How to Avoid Them
 
@@ -104,6 +111,7 @@ save tokens at the cost of ever firing. Pushy-and-specific is the counterweight.
 |---|---|
 | "Runs tests"-style description | Name WHAT + WHEN + key context. |
 | Domain/procedure content in the description | Move to the body; keep the trigger lean. |
+| Dependency / provenance note in the description ("Depends on …") | Move the dependency to the body's dependency declaration; keep the description to WHAT + WHEN + key context. |
 | Broad description that over-fires | Narrow to the situations; add disambiguators. |
 | Bare `:` + space in the description | Use a block scalar (`|`/`>`) or quotes. |
 | English-only trigger phrases for a non-English user | Add near-miss phrases in the working language. |
@@ -129,6 +137,7 @@ protects the load itself.
 | `agent-skill-builder` "Description — the trigger" (too short / too long / just right) | Adopt | WHAT + WHEN + near-miss, with the good/bad examples | Reopen on a skill-payload edition change |
 | AS-DPF `AS.2` Trigger Design (merged 2026-10-04) | Adopt | Pushy-and-specific, multilingual triggers, length limits | — merged into this DPF |
 | Anthropic `quick_validate.py` schema (`name` ≤64, `description` ≤1024) | Adopt | Length/schema constraints | Reopen on a schema-rule release |
+| Owner remark (2026-12-20, via `pattern-language-as-agent-skill`): a `Depends on …` note in the description is superfluous; the compact description must equal the canonical one (`CC-CP.10`) | Adopt | `:4` item 7; `CC-TD.7`; `:8` anti-pattern | Reopen if a loader needs dependency metadata in the description |
 
 Best-known line: the `description` is a trigger, not a summary. Rejected rival:
 "body-in-description" — rejected as over-firing and context-wasting.
